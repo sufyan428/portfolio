@@ -2123,15 +2123,20 @@
       gap: 0;
       position: relative;
       width: 100%;
-      overflow: hidden;
-      padding: 0;
+      overflow-x: clip;
+      overflow-y: visible;
+      padding: 1.8rem 0;
       margin: 0;
       justify-content: flex-start;
       align-items: flex-end;
     }
 
     .projects-grid {
-      padding: 2rem 0 1rem 0;
+      padding: 2.2rem 0 1.6rem 0;
+    }
+
+    .projects-grid-2 {
+      padding: 1.2rem 0 2rem 0;
     }
 
     /* Override section-inner constraints for projects */
@@ -2191,16 +2196,28 @@
     .project-card {
       border: none;
       background: transparent;
-      overflow: hidden;
+      overflow: visible;
       border-radius: 0;
       position: relative;
       cursor: pointer;
-      transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
       text-decoration: none;
       display: flex;
       flex-direction: column;
       width: 100%;
       box-sizing: border-box;
+    }
+
+    .project-card:hover {
+      z-index: 200 !important;
+    }
+
+    .project-img-wrapper {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      border-radius: 0;
     }
 
     .project-card::after {
@@ -2305,6 +2322,227 @@
 
     .project-body {
       display: none;
+    }
+
+    /* ===== NETFLIX-STYLE PROJECT HOVER CARD ===== */
+    .project-netflix-card {
+      position: absolute;
+      top: -12px;
+      bottom: -12px;
+      left: -14px;
+      right: -14px;
+      background: linear-gradient(165deg, rgba(8, 9, 22, 0.96) 0%, rgba(14, 11, 30, 0.98) 50%, rgba(6, 7, 18, 0.99) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(177, 152, 255, 0.55);
+      box-shadow: 0 0 35px rgba(111, 81, 255, 0.45), 0 25px 60px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 0.85rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: scale(0.96) translateY(6px);
+      transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                  visibility 0.28s;
+      z-index: 250;
+      box-sizing: border-box;
+      text-align: left;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+
+    .project-netflix-card::-webkit-scrollbar {
+      display: none;
+    }
+
+    .project-card:hover .project-netflix-card {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: scale(1) translateY(0);
+    }
+
+    .pnc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      margin-bottom: 0.3rem;
+      padding-bottom: 0.25rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .pnc-title {
+      font-family: var(--font-display, sans-serif);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 74%;
+    }
+
+    .pnc-category {
+      font-family: var(--font-mono, monospace);
+      font-size: 0.6rem;
+      font-weight: 600;
+      color: #c4b5fd;
+      background: rgba(142, 98, 255, 0.18);
+      border: 1px solid rgba(142, 98, 255, 0.4);
+      padding: 0.12rem 0.4rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+    .pnc-category--vibed {
+      color: #ffedd5;
+      background: rgba(249, 115, 22, 0.25);
+      border-color: rgba(249, 115, 22, 0.6);
+      box-shadow: 0 0 10px rgba(249, 115, 22, 0.4);
+    }
+
+    .pnc-body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+      flex-grow: 1;
+      justify-content: center;
+    }
+
+    .pnc-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.12rem;
+    }
+
+    .pnc-label-row {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .pnc-badge {
+      font-family: var(--font-mono, monospace);
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.08rem 0.35rem;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+      line-height: 1.2;
+    }
+
+    .pnc-badge--learning {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.32) 0%, rgba(236, 72, 153, 0.26) 100%);
+      color: #f3e8ff;
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      box-shadow: 0 0 8px rgba(168, 85, 247, 0.25);
+    }
+
+    .pnc-text {
+      font-size: 0.72rem;
+      line-height: 1.34;
+      color: #cbd5e1;
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pnc-text--learning {
+      color: #f8fafc;
+      font-weight: 450;
+    }
+
+    .pnc-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 0.35rem;
+      padding-top: 0.28rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .pnc-tags {
+      display: flex;
+      gap: 0.25rem;
+      overflow: hidden;
+      max-width: 60%;
+    }
+
+    .pnc-tag {
+      font-size: 0.58rem;
+      color: #94a3b8;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 0.1rem 0.3rem;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    .pnc-cta {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: #a78bfa;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .project-card:hover .pnc-cta {
+      color: #c4b5fd;
+      transform: translateX(2px);
+    }
+
+    /* Small card overrides */
+    .project-card--small .project-netflix-card {
+      top: -10px;
+      bottom: -10px;
+      left: -12px;
+      right: -12px;
+      padding: 0.55rem 0.75rem;
+    }
+    .project-card--small .pnc-header {
+      margin-bottom: 0.18rem;
+      padding-bottom: 0.18rem;
+    }
+    .project-card--small .pnc-title {
+      font-size: 0.76rem;
+    }
+    .project-card--small .pnc-category {
+      font-size: 0.52rem;
+      padding: 0.08rem 0.28rem;
+    }
+    .project-card--small .pnc-body {
+      gap: 0.2rem;
+    }
+    .project-card--small .pnc-badge {
+      font-size: 0.52rem;
+      padding: 0.06rem 0.25rem;
+    }
+    .project-card--small .pnc-text {
+      font-size: 0.64rem;
+      line-height: 1.24;
+      -webkit-line-clamp: 2;
+    }
+    .project-card--small .pnc-footer {
+      margin-top: 0.18rem;
+      padding-top: 0.18rem;
+    }
+    .project-card--small .pnc-cta {
+      font-size: 0.6rem;
     }
 
     .project-title {
@@ -7843,6 +8081,129 @@
       }
     }
 
+    const PROJECT_DETAILS = {
+      "Packet Analyzer": {
+        about: "Low-level packet sniffer that inspects live TCP and UDP traffic to diagnose connection drops.",
+        learning: "Learned raw socket programming in Python and decoding binary packet headers into Wireshark frames."
+      },
+      "WordPress Theme": {
+        about: "Custom modular theme featuring dynamic page-builder sections and complete WooCommerce integration.",
+        learning: "Mastered PHP template hierarchy, custom action hooks, and query caching to keep loads under 1s."
+      },
+      "Chrome Extension": {
+        about: "Productivity utility enabling instant tab searching, highlighted text capture, and structured notes.",
+        learning: "Learned Manifest V3 service workers, background message passing, and secure storage synchronization."
+      },
+      "Hospital Management DB": {
+        about: "Relational database system managing patient admissions, doctor schedules, appointments, and billing audits.",
+        learning: "Mastered 3NF relational schema design, complex PL/SQL stored procedures, and audit triggers."
+      },
+      "Inventory System": {
+        about: "Enterprise inventory database automating reorder thresholds, supplier tracking, and batch dispatch logs.",
+        learning: "Learned ACID transaction isolation levels, compound B-tree indexing, and race condition prevention."
+      },
+      "Ninja App": {
+        about: "Fast-paced web application built with responsive component layouts and dynamic client-side state handling.",
+        learning: "Mastered fine-grained React render optimization, building custom hooks for loops, and Tailwind CSS."
+      },
+      "HighZone": {
+        about: "Scalable cloud-ready web platform engineered with server-side rendering and responsive modular UI components.",
+        learning: "Learned Next.js App Router streaming architecture, server action mutations, and edge caching on Vercel."
+      },
+      "El Indol": {
+        about: "Dynamic interactive web experience focused on fluid user journeys, rich transitions, and modern layouts.",
+        learning: "Gained hands-on experience building mobile-first CSS grid layouts, theme variables, and cross-browser flex."
+      },
+      "WeConnect": {
+        about: "Collaborative community platform connecting developers and innovators through discussion feeds and tools.",
+        learning: "Learned client-side optimistic UI updates, third-party authentication tokens, and Netlify CI/CD."
+      },
+      "HH Platform": {
+        about: "High-performance web portal built with end-to-end type safety, structured data tables, and clean navigation.",
+        learning: "Mastered strict TypeScript generics, API error boundary wrapping, and runtime type regression testing."
+      },
+      "NetWin": {
+        about: "Network utility suite for diagnosing DNS latency, ping health, and system port availability from the web.",
+        learning: "Learned asynchronous network socket polling, handling network timeouts gracefully with visual badges."
+      },
+      "PitchPK": {
+        about: "Startup pitch showcase where founders present venture ideas and collect investor community votes.",
+        learning: "Learned concurrent voting state protection, state persistence across page transitions, and form UX."
+      },
+      "WeConnect Coral": {
+        about: "Modern service ecosystem interface showcasing connected tools, user directories, and live activity streams.",
+        learning: "Mastered component CSS isolation, combining rich micro-animations with 95+ Lighthouse performance scores."
+      },
+      "FastForms": {
+        about: "B2B SaaS platform digitizing complex multi-step enterprise intake forms into secure online workflows.",
+        learning: "Mastered complex dynamic form state serialization, multi-tenant DB isolation, and Zod schema validation."
+      },
+      "Saaser": {
+        about: "Developer tooling framework and starter boilerplate engineered to rapidly scaffold production-ready code agents.",
+        learning: "Deepened knowledge of clean architectural boundaries, automated CLI scaffolding, and transport decoupling."
+      },
+      "DesignKit": {
+        about: "Comprehensive UI design system and reusable component kit built for rapid, consistent prototyping.",
+        learning: "Mastered design token synchronization, WCAG accessibility standards, ARIA navigation, and headless primitives."
+      },
+      "AI Agents": {
+        about: "10-agent autonomous system for real-time monitoring, security intrusion detection, and router failover.",
+        learning: "Mastered deterministic finite state machines without API latency, SNMP simulators, and agent orchestration."
+      },
+      "Sindh Swart": {
+        about: "Cultural heritage preservation platform featuring interactive historical map explorations and artifact archives.",
+        learning: "Learned Mapbox GL JS vector tile layers, handling geospatial GeoJSON coordinates, and high-res image loading."
+      },
+      "Checker Sigma": {
+        about: "AI-driven academic toolkit offering automated CV structure auditing and rubric-based exam grading evaluations.",
+        learning: "Mastered prompt engineering with strict JSON output schemas, chunking long docs, and low-latency streaming."
+      },
+      "GSAP Zeta": {
+        about: "Futuristic motion graphics laboratory showcasing 3D animated nodes, HUD interfaces, and kinetic scroll timelines.",
+        learning: "Mastered GSAP ScrollTrigger timeline sequencing, hardware-accelerated SVG matrix transforms, and 60fps performance."
+      },
+      "E-Commerce Store": {
+        about: "Full-stack online store with product listings, dynamic cart, checkout flow, and inventory management.",
+        learning: "Mastered Supabase database schema design, cart state synchronization, and secure checkout architecture."
+      },
+      "Hand Gesture Controller": {
+        about: "Computer vision interface mapping hand keypoints to PC cursor navigation and shortcut triggers.",
+        learning: "Learned MediaPipe landmark coordinate normalization and reducing webcam frame latency for 60fps tracking."
+      },
+      "Data Analysis Tool": {
+        about: "Data visualization and transformation platform for parsing CSV datasets and plotting statistical charts.",
+        learning: "Learned automated Pandas vectorization, handling dirty data imputations, and charting dynamic distributions."
+      },
+      "Network Monitor": {
+        about: "Real-time network packet analyzer tracking live bandwidth throughput and discovering active subnet hosts.",
+        learning: "Learned low-level Scapy packet filtering, ARP table discovery, and thread-safe bandwidth metrics aggregation."
+      },
+      "Hospital DB": {
+        about: "Complete hospital management database system managing patients, doctors, appointments, and billing records.",
+        learning: "Mastered 3NF relational schema design, complex PL/SQL stored procedures, and audit triggers for data integrity."
+      }
+    };
+
+    function getProjectDetails(p) {
+      if (!p) return { about: '', learning: '' };
+      const title = (p.title || '').trim();
+      if (PROJECT_DETAILS[title]) return PROJECT_DETAILS[title];
+
+      const lowerTitle = title.toLowerCase();
+      for (const [k, v] of Object.entries(PROJECT_DETAILS)) {
+        if (k.toLowerCase() === lowerTitle) return v;
+      }
+      for (const [k, v] of Object.entries(PROJECT_DETAILS)) {
+        if (lowerTitle.includes(k.toLowerCase()) || k.toLowerCase().includes(lowerTitle)) return v;
+      }
+      return {
+        about: p.description || 'Full-stack application engineered with modern web architecture and scalable services.',
+        learning: (p.tags && p.tags.length)
+          ? `Mastered production architecture, state optimization, and clean API integrations using ${p.tags.slice(0, 3).join(', ')}.`
+          : 'Gained hands-on experience in production deployment, modular component architecture, and responsive UI optimization.'
+      };
+    }
+
     function renderProjects(projects) {
       const grid = document.getElementById('projects-grid');
       const grid2 = document.getElementById('projects-grid-2');
@@ -7854,21 +8215,57 @@
         const sizeClass = sizeClasses[idx % sizeClasses.length];
         const rawVibe = String(p.vibe || '').trim().toLowerCase();
         const isVibed = rawVibe === 'vibed' || rawVibe === 'vibe coded' || rawVibe === 'vibe-coded';
+        
+        // Read directly from Supabase columns (about and learning)
+        const aboutText = (p.about || '').trim();
+        const learningText = (p.learning || p.learnings || '').trim();
+        const isComingSoon = !p.project_link || p.project_link === '#';
+        
+        // Coming soon projects or projects with no about/learning are kept clean and empty (no hover popup)
+        const hasDetails = !isComingSoon && (aboutText.length > 0 || learningText.length > 0);
+
+        const catLabel = isVibed ? 'VIBED' : (p.category ? p.category.toUpperCase() : 'PROJECT');
+        const tags = (p.tags || []).slice(0, 2);
+
         return `
         <a class="project-card ${sizeClass}" href="${p.project_link || '#'}" target="${p.project_link && p.project_link !== '#' ? '_blank' : '_self'}" onclick="${!p.project_link || p.project_link === '#' ? 'event.preventDefault()' : ''}">
-          ${p.image_url ? `<img class="project-img" loading="lazy" decoding="async" src="${p.image_url}" alt="${p.title}" onload="if(window.applyImageBg) window.applyImageBg(this);" onerror="this.style.display='none'">` : `<div class="project-img-placeholder">📁</div>`}
-          ${isVibed ? `<div class="project-signal is-vibed" aria-label="Vibe coded project"><span>Vibed</span></div>` : ''}
-          <div class="project-body">
-            <div class="project-tags">${(p.tags || []).map(t => `<span class="project-tag">${t}</span>`).join('')}</div>
-            <div class="project-title">${p.title}</div>
-            <p class="project-desc">${p.description}</p>
-            <div class="project-link-label ${p.project_link === '#' ? 'coming' : ''}">${p.project_link === '#' ? '⏳ Coming soon' : '↗ View project'}</div>
+          <div class="project-img-wrapper">
+            ${p.image_url ? `<img class="project-img" loading="lazy" decoding="async" src="${p.image_url}" alt="${p.title}" onload="if(window.applyImageBg) window.applyImageBg(this);" onerror="this.style.display='none'">` : `<div class="project-img-placeholder">🚀</div>`}
+            ${isVibed ? `<div class="project-signal is-vibed" aria-label="Vibe coded project"><span>Vibed</span></div>` : ''}
           </div>
+          
+          ${hasDetails ? `
+          <div class="project-netflix-card">
+            <div class="pnc-header">
+              <div class="pnc-title">${p.title}</div>
+              <span class="pnc-category ${isVibed ? 'pnc-category--vibed' : ''}">${catLabel}</span>
+            </div>
+            <div class="pnc-body">
+              ${aboutText ? `
+              <div class="pnc-block">
+                <div class="pnc-label-row">
+                  <span class="pnc-badge">About</span>
+                </div>
+                <p class="pnc-text">${aboutText}</p>
+              </div>` : ''}
+              ${learningText ? `
+              <div class="pnc-block">
+                <div class="pnc-label-row">
+                  <span class="pnc-badge pnc-badge--learning">Learning</span>
+                </div>
+                <p class="pnc-text pnc-text--learning">${learningText}</p>
+              </div>` : ''}
+            </div>
+            <div class="pnc-footer">
+              <div class="pnc-tags">
+                ${tags.map(t => `<span class="pnc-tag">${t}</span>`).join('')}
+              </div>
+              <span class="pnc-cta">View Project &rarr;</span>
+            </div>
+          </div>` : ''}
         </a>`;
       }
 
-      // Single-track loop (no diagonal opposite-direction rows).
-      // We duplicate the same sequence twice, then the CSS animation shifts by -50% for a seamless loop.
       const cardsSeq = projects.map((p, i) => buildCard(p, i)).join('');
 
       if (projects.length > 0) {
