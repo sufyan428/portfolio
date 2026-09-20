@@ -8139,16 +8139,24 @@
         learning: "Mastered complex dynamic form state serialization, multi-tenant DB isolation, and Zod schema validation."
       },
       "Saaser": {
-        about: "Developer tooling framework and starter boilerplate engineered to rapidly scaffold production-ready code agents.",
-        learning: "Deepened knowledge of clean architectural boundaries, automated CLI scaffolding, and transport decoupling."
+        about: "Developer toolkit and boilerplate for scaffolding production-ready SaaS products fast.",
+        learning: "Learned how to design reusable SaaS architecture and build scalable starter templates."
       },
       "DesignKit": {
-        about: "Comprehensive UI design system and reusable component kit built for rapid, consistent prototyping.",
-        learning: "Mastered design token synchronization, WCAG accessibility standards, ARIA navigation, and headless primitives."
+        about: "Modular UI component and design system kit built for fast and consistent prototyping.",
+        learning: "Learned how to build reusable component systems and manage CSS design tokens at scale."
       },
       "AI Agents": {
-        about: "10-agent autonomous system for real-time monitoring, security intrusion detection, and router failover.",
-        learning: "Mastered deterministic finite state machines without API latency, SNMP simulators, and agent orchestration."
+        about: "10-agent autonomous networking system for monitoring, securing, and optimizing routers.",
+        learning: "Learned how to build multi-agent systems with deterministic logic and SNMP-based monitoring."
+      },
+      "Router Agents": {
+        about: "10-agent autonomous networking system for monitoring, securing, and optimizing routers.",
+        learning: "Learned how to build multi-agent systems with deterministic logic and SNMP-based monitoring."
+      },
+      "routeragent": {
+        about: "10-agent autonomous networking system for monitoring, securing, and optimizing routers.",
+        learning: "Learned how to build multi-agent systems with deterministic logic and SNMP-based monitoring."
       },
       "Sindh Swart": {
         about: "Cultural heritage preservation platform featuring interactive historical map explorations and artifact archives.",
@@ -8217,12 +8225,24 @@
         const isVibed = rawVibe === 'vibed' || rawVibe === 'vibe coded' || rawVibe === 'vibe-coded';
         
         // Read directly from Supabase columns (about and learning)
-        const aboutText = (p.about || '').trim();
-        const learningText = (p.learning || p.learnings || '').trim();
+        let aboutText = (p.about || '').trim();
+        let learningText = (p.learning || p.learnings || '').trim();
         const isComingSoon = !p.project_link || p.project_link === '#';
+
+        // Fallback specifically for Saaser, DesignKit, AI / Router Agents if columns were blank
+        const titleLower = (p.title || '').toLowerCase();
+        if (!aboutText || !learningText) {
+          if (titleLower.includes('saas') || titleLower.includes('design') || titleLower.includes('agent') || titleLower.includes('router')) {
+            const fallback = (typeof getProjectDetails === 'function') ? getProjectDetails(p) : null;
+            if (fallback) {
+              if (!aboutText) aboutText = (fallback.about || '').trim();
+              if (!learningText) learningText = (fallback.learning || '').trim();
+            }
+          }
+        }
         
-        // Coming soon projects or projects with no about/learning are kept clean and empty (no hover popup)
-        const hasDetails = !isComingSoon && (aboutText.length > 0 || learningText.length > 0);
+        // Show hover card if project has about or learning, even if coming soon
+        const hasDetails = Boolean(aboutText.length > 0 || learningText.length > 0);
 
         const catLabel = isVibed ? 'VIBED' : (p.category ? p.category.toUpperCase() : 'PROJECT');
         const tags = (p.tags || []).slice(0, 2);
@@ -8260,7 +8280,7 @@
               <div class="pnc-tags">
                 ${tags.map(t => `<span class="pnc-tag">${t}</span>`).join('')}
               </div>
-              <span class="pnc-cta">View Project &rarr;</span>
+              <span class="pnc-cta">${isComingSoon ? '🔜 Coming Soon' : 'View Project &rarr;'}</span>
             </div>
           </div>` : ''}
         </a>`;
