@@ -7129,7 +7129,7 @@
       <div class="section-inner">
         <p class="skills-page-title reveal"
           style="font-family:'Outfit',sans-serif; font-size:clamp(1.4rem,3vw,2.2rem); font-weight:300; letter-spacing:0.1em; text-transform:uppercase; color:#ffffff; margin:0.5rem 0 2rem; line-height:1.2;">
-          Knowledge is nothing without practice.</p>
+          Learnings From Projects</p>
 
         <div class="skills-layout">
 
@@ -7945,22 +7945,20 @@
 
     function renderDemoSkills() {
       renderSkills([
-        { name: 'Builds for Deployment', level: 'Expert' },
-        { name: 'GitHub Workflows', level: 'Expert' },
-        { name: 'Node.js Development', level: 'Pro' },
-        { name: 'Supabase', level: 'Pro' },
-        { name: 'Database Design', level: 'Pro' },
-        { name: 'Heavy AI User', level: 'Expert' },
-        { name: 'Python', level: 'Expert' },
-        { name: 'Next.js', level: 'Pro' },
-        { name: 'React', level: 'Pro' },
-        { name: 'REST APIs', level: 'Pro' },
-        { name: 'Oracle SQL', level: 'Pro' },
-        { name: 'TypeScript', level: 'Intermediate' },
-        { name: 'PostgreSQL', level: 'Intermediate' },
-        { name: 'MediaPipe', level: 'Intermediate' },
-        { name: 'OpenCV', level: 'Basic' },
-        { name: 'Product UI', level: 'Pro' },
+        { name: 'AI System Architecture', level: 'Intermediate' },
+        { name: 'Manual & Script Testing', level: 'Intermediate' },
+        { name: 'Supabase & Postgres DB', level: 'Pro' },
+        { name: 'Next.js & NestJS Stack', level: 'Intermediate' },
+        { name: 'Production Deployment', level: 'Intermediate' },
+        { name: 'Claude & AI Coding', level: 'Pro' },
+        { name: 'Core OOP & Fundamentals', level: 'Intermediate' },
+        { name: 'AI Research & Prototypes', level: 'Pro' },
+        { name: 'APIs & Postman Testing', level: 'Intermediate' },
+        { name: 'System Design & Figma', level: 'Intermediate' },
+        { name: 'Clean UI Components', level: 'Intermediate' },
+        { name: 'Docker Basics & Tooling', level: 'Basic' },
+        { name: 'Auth & User Security', level: 'Intermediate' },
+        { name: 'Git & GitHub Workflows', level: 'Pro' },
       ]);
     }
 
@@ -7973,14 +7971,20 @@
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
       const notes = [
-        ['SHIPPING', 'Moves an idea from local build to a live, usable product.'],
-        ['SOURCE CONTROL', 'Keeps the work visible, versioned, and easy to pick up again.'],
-        ['PRODUCT UI', 'Turns rough flows into interfaces that feel clear and intentional.'],
-        ['BACKEND', 'Builds practical APIs and services that support the experience.'],
-        ['DATA', 'Designs schemas, queries, and relationships without losing the plot.'],
-        ['SUPABASE', 'Uses auth, database, storage, and realtime features as product primitives.'],
-        ['AI WORKFLOW', 'Uses AI heavily for exploration, iteration, debugging, and learning.'],
-        ['SYSTEMS', 'Connects the moving parts so the final thing behaves like one product.']
+        ['AI ARCHITECTURE', 'Using Claude and AI to research and plan full-stack system architecture.'],
+        ['TESTING', 'Testing user flows manually and writing test scripts to catch bugs early.'],
+        ['DATABASE', 'Designing database tables, relations, and using Supabase for backend data.'],
+        ['FULL STACK', 'Building full-stack apps with Next.js frontend and NestJS / Node backend.'],
+        ['PRODUCTION', 'Deploying real projects like FastForms to live domains on Vercel and cloud.'],
+        ['AI TOOLS', 'Using Claude heavily every day to research new tech, debug, and code faster.'],
+        ['FOUNDATIONS', 'Strong grasp of programming logic, data structures, and OOP principles.'],
+        ['RESEARCH', 'Researching new AI topics and building working prototype demos quickly.'],
+        ['APIS', 'Understanding how APIs work, testing requests in Postman, and debugging.'],
+        ['SYSTEM DESIGN', 'Planning user flows, making Figma wireframes, and mapping system logic.'],
+        ['FRONTEND', 'Building clean, responsive components with Tailwind CSS and React.'],
+        ['CONTAINERS', 'Understanding container basics in Docker, local environments, and CLI tools.'],
+        ['SECURITY', 'Setting up login auth, protecting private routes, and managing secret keys.'],
+        ['WORKFLOW', 'Managing branches, writing clean commits, and pushing code to GitHub.']
       ];
 
       grid.innerHTML = skills.map((s, i) => {
