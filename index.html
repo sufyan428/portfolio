@@ -14,6 +14,11 @@
   <meta name="description"
     content="Sufyan — Full Stack Developer | Python, Next.js, AI, Oracle. Building real things." />
 
+  <!-- Favicon / Tab Logo -->
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png" />
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" href="assets/favicon.png" />
+
   <!-- Perf: preconnect to CDNs -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -70,7 +75,6 @@
       OPENROUTER_API_KEY: "sk-or-v1-" + "bcfcf1f9aed14e5d2448e49eef7dd7d0db3d1af55bb0925fe3d4c239606178b2",
       CUSTOM_CHATBOT_API_URL: "http://localhost:8000",
       CUSTOM_CHATBOT_API_KEY: "om_gbSppnuoY9_hgZh53sQUbY8JnW-v1oBz_rh6KOVKdpE",
-      ADMIN_PASSWORD: "sufyan@admin2024",
       SITE_NAME: "Sufyan",
       SITE_URL: "https://sufyan.site",
     };
@@ -2194,21 +2198,26 @@
     }
 
     .project-card {
-      border: none;
-      background: transparent;
-      overflow: visible;
-      border-radius: 0;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: #090b12;
+      overflow: hidden;
+      border-radius: 14px;
       position: relative;
       cursor: pointer;
-      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease;
       text-decoration: none;
       display: flex;
       flex-direction: column;
-      width: 100%;
       box-sizing: border-box;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
     }
 
     .project-card:hover {
+      border-color: rgba(165, 180, 252, 0.35);
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(165, 180, 252, 0.2);
       z-index: 200 !important;
     }
 
@@ -2217,84 +2226,44 @@
       height: 100%;
       position: relative;
       overflow: hidden;
-      border-radius: 0;
+      border-radius: 14px;
     }
 
-    .project-card::after {
-      display: none;
+    /* Varied card sizes — strictly 16:9 aspect ratios so 1280x720 banners fit seamlessly without distortion */
+    .project-card--wide {
+      width: 384px;
+      height: 216px;
     }
 
-    .project-card:hover {
-      transform: translateY(-8px) scale(1.02);
-      z-index: 100;
-    }
-
-    /* Varied card sizes — maintaining consistent landscape surface so images fit perfectly */
     .project-card--large {
       width: 320px;
-      height: 200px;
+      height: 180px;
     }
 
     .project-card--medium {
-      width: 260px;
-      height: 160px;
+      width: 264px;
+      height: 148px;
     }
 
     .project-card--small {
-      width: 200px;
-      height: 120px;
-    }
-
-    .project-card--wide {
-      width: 380px;
-      height: 240px;
-    }
-
-    .project-card::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.08) 48%, transparent 100%);
-      /* start sweep from the right side */
-      transform: translateX(120%);
-      animation: cardShimmer 8s linear infinite;
-      pointer-events: none;
-      border-radius: inherit;
-    }
-
-    .project-card:hover {
-      border-color: var(--theme-accent);
-      transform: translateY(-12px) scale(1.02);
-      box-shadow: 0 35px 90px rgba(100, 100, 140, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.08);
-      z-index: 100;
+      width: 212px;
+      height: 119px;
     }
 
     .project-img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
       object-position: center;
       display: block;
-      flex: 1;
-      filter: saturate(1.05) brightness(0.95);
-      transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.5s;
-    }
-
-    .project-card--large .project-img {
-      height: 100%;
-    }
-
-    .project-card--wide .project-img {
-      height: 100%;
-    }
-
-    .project-card--small .project-img {
-      height: 100%;
+      border-radius: 14px;
+      filter: saturate(1.02) brightness(0.96);
+      transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.5s ease;
     }
 
     .project-card:hover .project-img {
-      filter: saturate(1.25) contrast(1.08) brightness(1.02);
-      transform: scale(1.06);
+      filter: saturate(1.15) contrast(1.04) brightness(1.02);
+      transform: scale(1.04);
     }
 
     .project-img-placeholder {
@@ -2306,48 +2275,33 @@
       justify-content: center;
       font-size: 1.8rem;
       opacity: 0.7;
-    }
-
-    .project-card--large .project-img-placeholder {
-      height: 100%;
-    }
-
-    .project-card--wide .project-img-placeholder {
-      height: 100%;
-    }
-
-    .project-card--small .project-img-placeholder {
-      height: 100%;
+      border-radius: 14px;
     }
 
     .project-body {
       display: none;
     }
 
-    /* ===== NETFLIX-STYLE PROJECT HOVER CARD ===== */
+    /* ===== REFINED SENIOR-DESIGNER PROJECT HOVER PANEL ===== */
     .project-netflix-card {
       position: absolute;
-      top: -12px;
-      bottom: -12px;
-      left: -14px;
-      right: -14px;
-      background: linear-gradient(165deg, rgba(8, 9, 22, 0.96) 0%, rgba(14, 11, 30, 0.98) 50%, rgba(6, 7, 18, 0.99) 100%);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1.5px solid rgba(177, 152, 255, 0.55);
-      box-shadow: 0 0 35px rgba(111, 81, 255, 0.45), 0 25px 60px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.15);
-      border-radius: 12px;
-      padding: 0.85rem 1.05rem;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(9, 11, 18, 0.93) 0%, rgba(13, 16, 26, 0.97) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 0.85rem 1rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transform: scale(0.96) translateY(6px);
-      transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-                  transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-                  visibility 0.28s;
+      transform: translateY(6px);
+      transition: opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+                  visibility 0.24s;
       z-index: 250;
       box-sizing: border-box;
       text-align: left;
@@ -2363,7 +2317,7 @@
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
-      transform: scale(1) translateY(0);
+      transform: translateY(0);
     }
 
     .pnc-header {
@@ -2371,48 +2325,47 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.4rem;
-      margin-bottom: 0.3rem;
-      padding-bottom: 0.25rem;
+      margin-bottom: 0.25rem;
+      padding-bottom: 0.22rem;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .pnc-title {
       font-family: var(--font-display, sans-serif);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       color: #ffffff;
       letter-spacing: -0.01em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 74%;
+      max-width: 72%;
     }
 
     .pnc-category {
       font-family: var(--font-mono, monospace);
-      font-size: 0.6rem;
+      font-size: 0.56rem;
       font-weight: 600;
-      color: #c4b5fd;
-      background: rgba(142, 98, 255, 0.18);
-      border: 1px solid rgba(142, 98, 255, 0.4);
-      padding: 0.12rem 0.4rem;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 0.12rem 0.45rem;
       border-radius: 999px;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       white-space: nowrap;
     }
 
     .pnc-category--vibed {
-      color: #ffedd5;
-      background: rgba(249, 115, 22, 0.25);
-      border-color: rgba(249, 115, 22, 0.6);
-      box-shadow: 0 0 10px rgba(249, 115, 22, 0.4);
+      color: #fed7aa;
+      background: rgba(234, 88, 12, 0.18);
+      border-color: rgba(251, 146, 60, 0.45);
     }
 
     .pnc-body {
       display: flex;
       flex-direction: column;
-      gap: 0.32rem;
+      gap: 0.3rem;
       flex-grow: 1;
       justify-content: center;
     }
@@ -2420,7 +2373,7 @@
     .pnc-block {
       display: flex;
       flex-direction: column;
-      gap: 0.12rem;
+      gap: 0.1rem;
     }
 
     .pnc-label-row {
@@ -2431,26 +2384,25 @@
 
     .pnc-badge {
       font-family: var(--font-mono, monospace);
-      font-size: 0.58rem;
+      font-size: 0.54rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 0.08rem 0.35rem;
-      border-radius: 4px;
-      background: rgba(255, 255, 255, 0.1);
-      color: #e2e8f0;
+      padding: 0.05rem 0.32rem;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #94a3b8;
       line-height: 1.2;
     }
 
     .pnc-badge--learning {
-      background: linear-gradient(135deg, rgba(168, 85, 247, 0.32) 0%, rgba(236, 72, 153, 0.26) 100%);
-      color: #f3e8ff;
-      border: 1px solid rgba(192, 132, 252, 0.45);
-      box-shadow: 0 0 8px rgba(168, 85, 247, 0.25);
+      background: rgba(99, 102, 241, 0.18);
+      color: #c7d2fe;
+      border: 1px solid rgba(129, 140, 248, 0.35);
     }
 
     .pnc-text {
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       line-height: 1.34;
       color: #cbd5e1;
       margin: 0;
@@ -2462,7 +2414,7 @@
     }
 
     .pnc-text--learning {
-      color: #f8fafc;
+      color: #f1f5f9;
       font-weight: 450;
     }
 
@@ -2470,8 +2422,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-top: 0.35rem;
-      padding-top: 0.28rem;
+      margin-top: 0.28rem;
+      padding-top: 0.22rem;
       border-top: 1px solid rgba(255, 255, 255, 0.06);
     }
 
@@ -2483,18 +2435,18 @@
     }
 
     .pnc-tag {
-      font-size: 0.58rem;
+      font-size: 0.56rem;
       color: #94a3b8;
-      background: rgba(255, 255, 255, 0.06);
-      padding: 0.1rem 0.3rem;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 0.08rem 0.28rem;
       border-radius: 3px;
       white-space: nowrap;
     }
 
     .pnc-cta {
-      font-size: 0.68rem;
+      font-size: 0.64rem;
       font-weight: 600;
-      color: #a78bfa;
+      color: #a5b4fc;
       display: inline-flex;
       align-items: center;
       gap: 0.2rem;
@@ -2502,47 +2454,47 @@
     }
 
     .project-card:hover .pnc-cta {
-      color: #c4b5fd;
+      color: #ffffff;
       transform: translateX(2px);
     }
 
-    /* Small card overrides */
+    /* Small card overrides — compact typography so everything fits cleanly */
     .project-card--small .project-netflix-card {
-      top: -10px;
-      bottom: -10px;
-      left: -12px;
-      right: -12px;
-      padding: 0.55rem 0.75rem;
+      padding: 0.45rem 0.6rem;
     }
     .project-card--small .pnc-header {
-      margin-bottom: 0.18rem;
-      padding-bottom: 0.18rem;
+      margin-bottom: 0.12rem;
+      padding-bottom: 0.12rem;
     }
     .project-card--small .pnc-title {
-      font-size: 0.76rem;
+      font-size: 0.72rem;
     }
     .project-card--small .pnc-category {
-      font-size: 0.52rem;
-      padding: 0.08rem 0.28rem;
-    }
-    .project-card--small .pnc-body {
-      gap: 0.2rem;
-    }
-    .project-card--small .pnc-badge {
-      font-size: 0.52rem;
+      font-size: 0.5rem;
       padding: 0.06rem 0.25rem;
     }
+    .project-card--small .pnc-body {
+      gap: 0.15rem;
+    }
+    .project-card--small .pnc-badge {
+      font-size: 0.48rem;
+      padding: 0.04rem 0.22rem;
+    }
     .project-card--small .pnc-text {
-      font-size: 0.64rem;
-      line-height: 1.24;
+      font-size: 0.6rem;
+      line-height: 1.22;
       -webkit-line-clamp: 2;
     }
     .project-card--small .pnc-footer {
-      margin-top: 0.18rem;
-      padding-top: 0.18rem;
+      margin-top: 0.12rem;
+      padding-top: 0.12rem;
+    }
+    .project-card--small .pnc-tag {
+      font-size: 0.5rem;
+      padding: 0.06rem 0.22rem;
     }
     .project-card--small .pnc-cta {
-      font-size: 0.6rem;
+      font-size: 0.56rem;
     }
 
     .project-title {
@@ -6865,148 +6817,180 @@
         height: 175px !important;
       }
     }
-    /* ── UNIFIED BLOG SHOWCASE ── */
+    /* ── SENIOR-DESIGNER BLOG SHOWCASE ── */
     #blogs .blogs-stack-wrapper {
-      padding: clamp(0.75rem, 1.5vw, 1.15rem) !important;
-      border: 1px solid rgba(177, 152, 255, 0.42) !important;
-      border-radius: 26px !important;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.018)) !important;
-      box-shadow: 0 0 0 1px rgba(142, 98, 255, 0.22), 0 0 30px rgba(111, 81, 255, 0.4), 0 24px 70px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.045) !important;
+      position: relative !important;
+      padding: 0 !important;
+      border: none !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+
+    #blogs .blogs-stack-wrapper::before {
+      display: none !important;
     }
 
     #blogs .blog-card-grid {
       display: grid !important;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1px !important;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 19px;
-      background: rgba(255, 255, 255, 0.1);
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 1.5rem !important;
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      padding: 0 !important;
+    }
+
+    @media (max-width: 768px) {
+      #blogs .blog-card-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1.2rem !important;
+      }
     }
 
     #blogs .blog-card {
-      min-height: 100%;
-      align-self: stretch;
-      padding: 0 0 1.05rem !important;
-      border: 0 !important;
-      border-radius: 0 !important;
-      background: rgba(7, 8, 12, 0.82) !important;
-      box-shadow: none !important;
+      display: flex !important;
+      flex-direction: column !important;
+      min-height: 100% !important;
+      padding: 1rem !important;
+      background: linear-gradient(165deg, rgba(13, 16, 26, 0.88) 0%, rgba(8, 10, 18, 0.96) 100%) !important;
+      backdrop-filter: blur(20px) !important;
+      -webkit-backdrop-filter: blur(20px) !important;
+      border: 1px solid rgba(255, 255, 255, 0.09) !important;
+      border-radius: 18px !important;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45) !important;
+      cursor: pointer !important;
+      text-decoration: none !important;
+      transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease !important;
+      position: relative !important;
+      overflow: hidden !important;
+      box-sizing: border-box !important;
     }
 
     #blogs .blog-card:hover,
     #blogs .blog-card:focus-visible {
-      transform: none;
-      background: rgba(19, 21, 29, 0.96) !important;
-      box-shadow: inset 0 0 0 1px rgba(205, 211, 255, 0.3) !important;
+      transform: translateY(-5px) !important;
+      border-color: rgba(165, 180, 252, 0.42) !important;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(165, 180, 252, 0.25) !important;
+      background: linear-gradient(165deg, rgba(17, 21, 35, 0.94) 0%, rgba(10, 13, 23, 0.98) 100%) !important;
     }
 
     #blogs .blog-card-media {
-      width: 100%;
-      height: auto !important;
-      min-height: 0 !important;
+      width: 100% !important;
       aspect-ratio: 16 / 9 !important;
-      border-radius: 0 !important;
-      background: #0b0d14;
+      border-radius: 12px !important;
+      overflow: hidden !important;
+      background: #06080e !important;
+      border: 1px solid rgba(255, 255, 255, 0.07) !important;
+      position: relative !important;
+      margin-bottom: 0.85rem !important;
     }
 
     #blogs .blog-card-media img,
     #blogs .blog-card-art {
-      object-fit: cover;
-      object-position: center;
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      object-position: center !important;
+      display: block !important;
+      border-radius: 12px !important;
+      transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.5s ease !important;
+      filter: saturate(1.05) brightness(0.98) !important;
+    }
+
+    #blogs .blog-card:hover .blog-card-media img,
+    #blogs .blog-card:focus-visible .blog-card-media img {
+      transform: scale(1.04) !important;
+      filter: saturate(1.15) brightness(1.03) !important;
+    }
+
+    #blogs .blog-card-meta {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      margin-bottom: 0.45rem !important;
+      padding: 0 !important;
+    }
+
+    #blogs .blog-card-tag {
+      font-family: var(--font-mono, monospace) !important;
+      font-size: 0.58rem !important;
+      font-weight: 600 !important;
+      color: #cbd5e1 !important;
+      background: rgba(255, 255, 255, 0.06) !important;
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
+      padding: 0.14rem 0.45rem !important;
+      border-radius: 4px !important;
+      letter-spacing: 0.06em !important;
+      text-transform: uppercase !important;
+    }
+
+    #blogs .blog-card-time {
+      font-family: var(--font-mono, monospace) !important;
+      font-size: 0.62rem !important;
+      color: #64748b !important;
+      letter-spacing: 0.04em !important;
     }
 
     #blogs .blog-card-title {
-      margin: 1rem 1rem 1.05rem !important;
-      font-size: clamp(1rem, 1.55vw, 1.32rem) !important;
-      line-height: 1.2;
+      font-family: var(--font-display, sans-serif) !important;
+      font-size: clamp(0.98rem, 1.35vw, 1.15rem) !important;
+      font-weight: 700 !important;
+      color: #ffffff !important;
+      line-height: 1.35 !important;
+      margin: 0 0 0.45rem 0 !important;
+      padding: 0 !important;
+      display: -webkit-box !important;
+      -webkit-line-clamp: 2 !important;
+      -webkit-box-orient: vertical !important;
+      overflow: hidden !important;
+    }
+
+    #blogs .blog-card-excerpt {
+      font-size: 0.78rem !important;
+      color: #94a3b8 !important;
+      line-height: 1.45 !important;
+      margin: 0 0 0.85rem 0 !important;
+      padding: 0 !important;
+      display: -webkit-box !important;
+      -webkit-line-clamp: 2 !important;
+      -webkit-box-orient: vertical !important;
+      overflow: hidden !important;
+      flex-grow: 1 !important;
+    }
+
+    #blogs .blog-card-footer {
+      display: flex !important;
+      align-items: center !important;
+      margin-top: auto !important;
+      padding-top: 0.35rem !important;
     }
 
     #blogs .blog-card-read {
-      display: inline-flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.85rem;
-      margin: 0 1rem;
-      padding: 0.62rem 0.8rem;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 999px;
-      background: transparent;
-      color: rgba(255, 255, 255, 0.8);
-      font-family: var(--font-mono);
-      font-size: 0.56rem;
-      letter-spacing: 0.17em;
-      line-height: 1;
-      text-transform: uppercase;
-      cursor: pointer;
-      pointer-events: none;
-      transition: border-color 220ms ease, background 220ms ease, color 220ms ease;
+      font-size: 0.7rem !important;
+      font-weight: 600 !important;
+      color: #a5b4fc !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 0.35rem !important;
+      padding: 0 !important;
+      border: none !important;
+      background: transparent !important;
+      letter-spacing: 0.02em !important;
+      text-transform: none !important;
+      cursor: pointer !important;
+      transition: color 0.2s ease, transform 0.2s ease !important;
     }
 
-    #blogs .blog-card-read b {
-      font-size: 0.95rem;
-      font-weight: 400;
-      letter-spacing: 0;
-      line-height: 0.7;
-    }
-
-    #blogs .blog-card:hover .blog-card-read,
-    #blogs .blog-card:focus-visible .blog-card-read {
-      border-color: rgba(185, 193, 255, 0.7);
-      background: rgba(185, 193, 255, 0.1);
-      color: #ffffff;
-    }
-
-    @media (max-width: 760px) {
-      #blogs .blog-card-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* ── FINAL BLOG DETAILS ── */
-    #blogs .blogs-stack-wrapper {
-      position: relative;
-      overflow: hidden;
-    }
-
-    #blogs .blogs-stack-wrapper::before {
-      content: '';
-      display: block !important;
-      position: absolute;
-      inset: -1px;
-      z-index: 3;
-      pointer-events: none;
-      border-radius: inherit;
-      background: radial-gradient(260px 150px at 0% 0%, rgba(142, 98, 255, 0.78), transparent 72%), radial-gradient(260px 150px at 100% 0%, rgba(111, 81, 255, 0.82), transparent 72%);
-      opacity: 1;
-      mix-blend-mode: screen;
-    }
-
-    #blogs .blogs-stack-wrapper > * {
-      position: relative;
-      z-index: 1;
-    }
-
-    #blogs .blog-card-media img {
-      object-fit: cover !important;
-      object-position: center;
-      background: #0b0d14;
-    }
-
-    #blogs .blog-card-read {
-      align-self: flex-start;
-      width: fit-content;
-      min-width: 0;
-      justify-content: flex-start;
-      padding: 0.56rem 0.78rem;
-      gap: 0.6rem;
-      border-radius: 8px;
-      font-size: 0.54rem;
-      letter-spacing: 0.13em;
+    #blogs .blog-card:hover .blog-card-read {
+      color: #ffffff !important;
+      transform: translateX(4px) !important;
     }
   </style>
   <script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
-<style id='playground-no-grey'>#playground,#playground.section-bg,#playground .section-inner{background:transparent!important;background-image:none!important}#playground .game-card,#playground .hire-card{background:rgba(0,0,0,.14)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:0 0 0 1px rgba(255,255,255,.025),inset 0 1px 0 rgba(255,255,255,.035)!important}#playground .game-stats-row,#playground .game-arena,#playground .hire-btn-zone,#playground .game-joke-bar{background:transparent!important;background-image:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}</style><style id='final-playground-visibility'>#blogs .blogs-stack-wrapper{border-color:rgba(177,152,255,.52)!important;box-shadow:0 0 0 1px rgba(142,98,255,.25),0 0 24px rgba(111,81,255,.48),0 24px 70px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.045)!important}#playground .ninja::before{content:'';position:absolute;inset:-9px;border-radius:50%;border:1px solid rgba(96,165,250,.9);background:radial-gradient(circle,rgba(59,130,246,.28),rgba(37,99,235,.08) 48%,transparent 74%);box-shadow:0 0 18px rgba(59,130,246,.72),inset 0 0 12px rgba(147,197,253,.24);z-index:0;animation:blueNinjaPulse 1.35s ease-in-out infinite}#playground .ninja--red::before{border-color:rgba(248,113,113,.9);background:radial-gradient(circle,rgba(248,113,113,.24),rgba(220,38,38,.08) 48%,transparent 74%);box-shadow:0 0 18px rgba(248,113,113,.78),inset 0 0 12px rgba(254,202,202,.2);z-index:0}#playground .ninja img{position:relative;z-index:1}@keyframes blueNinjaPulse{0%,100%{transform:scale(.96);opacity:.82}50%{transform:scale(1.06);opacity:1}}</style><style id='playground-border-glow'>#playground .game-card,#playground .hire-card{border-color:rgba(177,152,255,.34)!important;box-shadow:0 0 0 1px rgba(142,98,255,.18),0 0 18px rgba(111,81,255,.28),inset 0 1px 0 rgba(255,255,255,.035)!important}#playground .game-card:hover,#playground .hire-card:hover{border-color:rgba(205,195,255,.58)!important;box-shadow:0 0 0 1px rgba(142,98,255,.28),0 0 26px rgba(111,81,255,.42),inset 0 1px 0 rgba(255,255,255,.06)!important}</style>  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+<style id='playground-no-grey'>#playground,#playground.section-bg,#playground .section-inner{background:transparent!important;background-image:none!important}#playground .game-card,#playground .hire-card{background:rgba(0,0,0,.14)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:0 0 0 1px rgba(255,255,255,.025),inset 0 1px 0 rgba(255,255,255,.035)!important}#playground .game-stats-row,#playground .game-arena,#playground .hire-btn-zone,#playground .game-joke-bar{background:transparent!important;background-image:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}</style><style id='final-playground-visibility'>#playground .ninja::before{content:'';position:absolute;inset:-9px;border-radius:50%;border:1px solid rgba(96,165,250,.9);background:radial-gradient(circle,rgba(59,130,246,.28),rgba(37,99,235,.08) 48%,transparent 74%);box-shadow:0 0 18px rgba(59,130,246,.72),inset 0 0 12px rgba(147,197,253,.24);z-index:0;animation:blueNinjaPulse 1.35s ease-in-out infinite}#playground .ninja--red::before{border-color:rgba(248,113,113,.9);background:radial-gradient(circle,rgba(248,113,113,.24),rgba(220,38,38,.08) 48%,transparent 74%);box-shadow:0 0 18px rgba(248,113,113,.78),inset 0 0 12px rgba(254,202,202,.2);z-index:0}#playground .ninja img{position:relative;z-index:1}@keyframes blueNinjaPulse{0%,100%{transform:scale(.96);opacity:.82}50%{transform:scale(1.06);opacity:1}}</style><style id='playground-border-glow'>#playground .game-card,#playground .hire-card{border-color:rgba(177,152,255,.34)!important;box-shadow:0 0 0 1px rgba(142,98,255,.18),0 0 18px rgba(111,81,255,.28),inset 0 1px 0 rgba(255,255,255,.035)!important}#playground .game-card:hover,#playground .hire-card:hover{border-color:rgba(205,195,255,.58)!important;box-shadow:0 0 0 1px rgba(142,98,255,.28),0 0 26px rgba(111,81,255,.42),inset 0 1px 0 rgba(255,255,255,.06)!important}</style>  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
 <style id="skills-glow">
   #skills .skills-right-col > div:last-child {
     border-color: rgba(177,152,255,.52) !important;
@@ -7017,6 +7001,61 @@
     border-color: rgba(205,195,255,.58) !important;
     box-shadow: 0 0 0 1px rgba(142,98,255,.28), 0 0 26px rgba(111,81,255,.42), 0 24px 70px rgba(0,0,0,.26), inset 0 1px 0 rgba(255,255,255,.06) !important;
   }
+</style>
+
+<style id="projects-blogs-final">
+/* ===== PROJECTS: sizes, kind tag, animated hover panel ===== */
+.project-card--wide{width:420px;height:236px}
+.project-card--large{width:370px;height:208px}
+.project-card--medium{width:350px;height:197px}
+.project-card--soon{cursor:default}
+.project-card--soon:hover{transform:translateY(-4px) scale(1.01)}
+.project-kind{position:absolute;top:.7rem;left:.7rem;z-index:6;font-family:var(--font-mono,monospace);font-size:.58rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:.36rem .65rem;border-radius:999px;color:#e5e7eb;background:rgba(8,10,16,.68);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.22);transition:opacity .25s ease}
+.project-kind--experience{color:#e0e7ff;border-color:rgba(165,180,252,.75);background:rgba(49,46,129,.62)}
+.project-card:hover .project-kind{opacity:0}
+
+.pcx{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:space-between;gap:.35rem;padding:.8rem 1rem .75rem;box-sizing:border-box;text-align:left;overflow:hidden;border-radius:14px;
+  background:linear-gradient(180deg,rgba(6,8,14,.78) 0%,rgba(6,8,14,.95) 40%,rgba(6,8,14,.985) 100%);
+  backdrop-filter:blur(0px);-webkit-backdrop-filter:blur(0px);
+  opacity:0;visibility:hidden;pointer-events:none;clip-path:inset(100% 0 0 0 round 14px);
+  transition:clip-path .6s cubic-bezier(.2,.8,.2,1),opacity .3s ease,backdrop-filter .6s ease,-webkit-backdrop-filter .6s ease,visibility 0s linear .6s}
+.project-card:hover .pcx{opacity:1;visibility:visible;pointer-events:auto;clip-path:inset(0 0 0 0 round 14px);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition-delay:0s}
+.pcx-bar{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#818cf8,#22d3ee,#a78bfa);transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.2,.8,.2,1) .15s}
+.project-card:hover .pcx-bar{transform:scaleX(1)}
+.pcx-head,.pcx-foot{display:flex;align-items:center;justify-content:space-between;gap:.5rem;opacity:0;transform:translateY(12px);transition:opacity .45s ease .1s,transform .45s cubic-bezier(.2,.8,.2,1) .1s}
+.pcx-foot{transition-delay:.85s}
+.project-card:hover .pcx-head,.project-card:hover .pcx-foot{opacity:1;transform:none}
+.pcx-title{font-family:var(--font-display,sans-serif);font-size:.95rem;font-weight:700;color:#fff;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcx-kind{font-family:var(--font-mono,monospace);font-size:.5rem;letter-spacing:.14em;text-transform:uppercase;color:#94a3b8;white-space:nowrap}
+.pcx-kind--experience{color:#a5b4fc}
+.pcx-body{display:flex;flex-direction:column;gap:.38rem;flex:1;justify-content:center;min-height:0}
+.pcx-lab{display:block;font-family:var(--font-mono,monospace);font-size:.5rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#818cf8;margin-bottom:.12rem}
+.pcx-lab--b{color:#67e8f9}
+.pcx-p{margin:0;font-size:.67rem;line-height:1.38;color:#cbd5e1}
+.pcx-w{display:inline-block;opacity:0;transform:translateY(8px);filter:blur(3px);transition:opacity .35s ease,transform .35s cubic-bezier(.2,.8,.2,1),filter .35s ease;transition-delay:0s}
+.project-card:hover .pcx-w{opacity:1;transform:none;filter:none;transition-delay:calc(var(--d,0ms) + var(--i) * 22ms)}
+.pcx-tags{display:flex;gap:.3rem;overflow:hidden}
+.pcx-tags i{font-style:normal;font-size:.52rem;color:#94a3b8;background:rgba(255,255,255,.06);padding:.1rem .34rem;border-radius:3px;white-space:nowrap}
+.pcx-cta{font-size:.68rem;font-weight:600;color:#c7d2fe;white-space:nowrap}
+.pcx-cta b{display:inline-block;font-weight:600}
+.project-card:hover .pcx-cta b{animation:pcxArrow 1.3s ease-in-out 1.2s infinite}
+@keyframes pcxArrow{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+
+/* ===== BLOGS: full-bleed image, button on image ===== */
+#blogs .blogs-stack-wrapper{padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#blogs .blogs-stack-wrapper::before{display:none!important}
+#blogs .blog-card-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:1.4rem!important;background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;overflow:visible!important}
+@media (max-width:768px){#blogs .blog-card-grid{grid-template-columns:1fr!important}}
+#blogs .blog-card{position:relative!important;display:block!important;padding:0!important;min-height:0!important;aspect-ratio:16/9!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:18px!important;overflow:hidden!important;background:#06080e!important;box-shadow:0 14px 38px rgba(0,0,0,.5)!important;cursor:pointer!important;opacity:1!important;transform:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s ease,box-shadow .35s ease!important}
+#blogs .blog-card:hover,#blogs .blog-card:focus-visible{transform:translateY(-5px)!important;border-color:rgba(165,180,252,.5)!important;box-shadow:0 26px 60px rgba(0,0,0,.7),0 0 0 1px rgba(165,180,252,.25)!important;background:#06080e!important}
+#blogs .blog-card-media{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;margin:0!important;border:0!important;border-radius:0!important;background:#06080e!important}
+#blogs .blog-card-media img,#blogs .blog-card-art{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;border-radius:0!important;filter:none!important;transition:transform .6s cubic-bezier(.2,.8,.2,1)!important}
+#blogs .blog-card:hover .blog-card-media img{transform:scale(1.045)!important;filter:none!important}
+#blogs .blog-card-shade{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,transparent 58%,rgba(0,0,0,.55) 100%);transition:opacity .35s ease}
+#blogs .blog-card-read{position:absolute!important;z-index:4;left:1rem;bottom:1rem;display:inline-flex!important;align-items:center;gap:.5rem;padding:.6rem 1rem!important;margin:0!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:999px!important;background:rgba(8,10,16,.62)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff!important;font-family:var(--font-body,sans-serif)!important;font-size:.76rem!important;font-weight:600!important;letter-spacing:.01em!important;text-transform:none!important;width:auto!important;pointer-events:none;transition:background .3s ease,color .3s ease,border-color .3s ease,transform .3s ease}
+#blogs .blog-card-read b{display:inline-block;font-weight:600;transition:transform .3s ease}
+#blogs .blog-card:hover .blog-card-read{background:#fff!important;color:#0a0a0f!important;border-color:#fff!important}
+#blogs .blog-card:hover .blog-card-read b{transform:translateX(4px)}
 </style>
 </head>
 
@@ -7046,11 +7085,16 @@
     <a href="#" class="nav-logo">Sufyan</a>
     <div class="nav-controls">
       <div class="nav-social-links">
-        <a href="#" onclick="alert('Coming soon  LinkedIn profile launching in a week!'); return false;"
-          target="_blank" title="LinkedIn">
+        <a href="https://linkedin.com/in/sufyanahmedshaikh" target="_blank" rel="noopener noreferrer" title="LinkedIn">
           <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path
               d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+          </svg>
+        </a>
+        <a href="mailto:contact@sufyanahmed.com" title="Email: contact@sufyanahmed.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+            <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
           </svg>
         </a>
         <a href="https://github.com/sufyan428" target="_blank" title="GitHub">
@@ -7104,7 +7148,7 @@
             Where ideas become reality.</p>
           <div id="hero-live-line" class="hero-live-line" style="margin-bottom:1.5rem;"></div>
            <div class="hero-actions" style="margin-top:1.2rem; display: flex; justify-content: flex-start;">
-             <a href="#" class="btn btn-primary" id="cv-download-btn">⬇ Download CV</a>
+             <a href="new%20cv.pdf" download="Sufyan_Ahmed_Shaikh_CV.pdf" class="btn btn-primary" id="cv-download-btn">⬇ Download CV</a>
            </div>
           <!-- ask input — right after CV button -->
           <div class="hero-ask-input-row" style="margin-top:1.2rem;">
@@ -7124,70 +7168,91 @@
       </div>
     </section>
 
-    <!-- SKILLS -->
+    <!-- SKILLS / LEARNINGS -->
     <section id="skills" class="section-bg z-panel">
-      <div class="section-inner">
+      <style>
+        #skills .learn-wrap { max-width: 1020px; }
+        #skills .learn-story { margin: 2.2rem auto 0; display: flex; flex-direction: column; gap: 2.6rem; }
+        #skills .learn-eyebrow {
+          font-family: var(--font-mono, monospace); font-size: 0.68rem; letter-spacing: 0.28em;
+          text-transform: uppercase; color: rgba(255,255,255,0.42); margin: 0;
+        }
+        #skills .learn-lead {
+          font-family: 'Space Grotesk', 'Outfit', sans-serif; font-weight: 400;
+          font-size: clamp(1.35rem, 2.7vw, 2.15rem); line-height: 1.5; letter-spacing: -0.012em; margin: 0;
+        }
+        #skills .learn-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.4rem, 3vw, 2.8rem); }
+        #skills .learn-col { border-top: 1px solid rgba(255,255,255,0.14); padding-top: 1.1rem; }
+        #skills .learn-tag {
+          display: block; font-family: var(--font-mono, monospace); font-size: 0.62rem; letter-spacing: 0.22em;
+          text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 0.8rem;
+        }
+        #skills .learn-text { font-size: 0.98rem; line-height: 1.85; margin: 0; font-family: 'Outfit', sans-serif; }
+
+        /* animated words */
+        #skills .learn-anim .w {
+          display: inline-block; white-space: pre; color: rgba(255,255,255,0.6);
+          opacity: 0; filter: blur(7px); transform: translateY(10px);
+          transition: opacity 0.7s ease, filter 0.7s ease, transform 0.7s cubic-bezier(0.22,1,0.36,1), color 0.9s ease;
+        }
+        #skills .learn-anim.lit .w { opacity: 1; filter: blur(0); transform: translateY(0); }
+        #skills .learn-anim .k .w { color: rgba(255,255,255,0.97); }
+        #skills .learn-anim .k {
+          font-style: normal; font-weight: 500; background-image: linear-gradient(90deg, rgba(167,139,250,0.9), rgba(96,165,250,0.9));
+          background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 1px;
+          transition: background-size 1.1s ease 0.5s; padding-bottom: 2px;
+        }
+        #skills .learn-anim.lit .k { background-size: 100% 1px; }
+
+        #skills .learn-close {
+          font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.1rem, 2vw, 1.5rem); color: rgba(255,255,255,0.85);
+          margin: 0; opacity: 0; transform: translateY(10px); transition: opacity 0.9s ease 0.4s, transform 0.9s ease 0.4s;
+        }
+        #skills .learn-close.lit { opacity: 1; transform: none; }
+        #skills #learn-rotate {
+          display: inline-block; min-width: 7ch; color: #fff; border-bottom: 1px solid rgba(167,139,250,0.8);
+          transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+        #skills #learn-rotate.swap { opacity: 0; transform: translateY(6px); }
+        #skills .learn-quote {
+          font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.95rem;
+          color: rgba(255,255,255,0.45); margin: 0; padding-top: 1.4rem; border-top: 1px solid rgba(255,255,255,0.08);
+        }
+        @media (max-width: 820px) {
+          #skills .learn-cols { grid-template-columns: 1fr; gap: 1.8rem; }
+          #skills .learn-story { gap: 2rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          #skills .learn-anim .w, #skills .learn-close { opacity: 1; filter: none; transform: none; transition: none; }
+        }
+      </style>
+      <div class="section-inner learn-wrap">
         <p class="skills-page-title reveal"
           style="font-family:'Outfit',sans-serif; font-size:clamp(1.4rem,3vw,2.2rem); font-weight:300; letter-spacing:0.1em; text-transform:uppercase; color:#ffffff; margin:0.5rem 0 2rem; line-height:1.2;">
           Learnings From Projects</p>
 
-        <div class="skills-layout">
+        <div class="learn-story" id="learn-story">
+          <p class="learn-eyebrow">What building real things taught me</p>
 
-          <!-- LEFT: story + typewriter + images -->
-          <div class="skills-story-col"
-            style="display: flex; flex-direction: column; gap: 1.8rem; padding-right: 1.5rem;">
+          <p class="learn-lead learn-anim">Every project I build teaches me something I carry into the next one. I research and plan <em class="k">AI system architecture</em> with <em class="k">Claude and AI coding</em> tools, and turn rough ideas into working <em class="k">AI research prototypes</em> as fast as I can.</p>
 
-            <!-- Hero-style Image Banner for Skills -->
-            <div
-              style="position: relative; width: 100%; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);">
-              <img src="assets/skills1.png" alt="Skills" loading="lazy" decoding="async"
-                style="width: 100%; height: 260px; object-fit: cover; filter: brightness(0.8) saturate(1.1); display: block; transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);"
-                onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'"
-                onerror="this.style.display='none'" />
+          <div class="learn-cols">
+            <div class="learn-col">
+              <span class="learn-tag">Building</span>
+              <p class="learn-text learn-anim">On the build side I work with <em class="k">Next.js and NestJS</em>, keep my <em class="k">OOP and programming fundamentals</em> strong, and put together <em class="k">clean UI components</em>. Before any screen exists, I sketch the flow with <em class="k">system design and Figma</em>.</p>
             </div>
-
-            <!-- Multilingual typewriter perfectly centered between image and text block -->
-            <div class="skills-typewriter" id="skills-typewriter"
-              style="font-size: 1.15rem; line-height: 1.5; color: #ffffff; text-align: center; padding: 0.5rem 0;">
-              <span id="skills-tw-text"></span>
+            <div class="learn-col">
+              <span class="learn-tag">Data &amp; APIs</span>
+              <p class="learn-text learn-anim">I shape data in <em class="k">Supabase and Postgres</em>, and I understand how <em class="k">APIs</em> talk to each other, testing every request in <em class="k">Postman</em> until it behaves the way it should.</p>
             </div>
-
-            <!-- Polished Story Text -->
-            <div
-              style="background: rgba(255,255,255,0.02); padding: 1.5rem; border-radius: 16px; border: 1px solid rgba(255,255,255,0.04);">
-              <p class="skills-story-text"
-                style="font-size: 0.95rem; line-height: 1.8; color: rgba(255, 255, 255, 0.75); margin: 0;">
-                I build from the interface to the database: <strong style="color: #ffffff; font-weight: 600;">deployment-ready products</strong>,
-                clean <strong style="color: #ffffff; font-weight: 600;">GitHub workflows</strong>,
-                practical <strong style="color: #ffffff; font-weight: 600;">Node development</strong>,
-                and Supabase backends that stay understandable as a project grows.<br><br>
-                I'm a <strong style="color: #ffffff; font-weight: 600;">database lover</strong> and a heavy AI user — not because tools replace thinking,
-                but because they help me test ideas faster, learn in public, and turn a rough concept into a real product.
-              </p>
+            <div class="learn-col">
+              <span class="learn-tag">Shipping</span>
+              <p class="learn-text learn-anim">Real client work like FastForms showed me what comes after the code works: <em class="k">auth and user security</em>, <em class="k">manual and script testing</em> and <em class="k">production deployment</em>. I keep it organised with <em class="k">Git and GitHub workflows</em> and I am picking up <em class="k">Docker basics</em> too.</p>
             </div>
-
-            <!-- Complementary image now anchors the left column and shares the same visual baseline as the grid. -->
-            <div class="skills-secondary-image"
-              style="width: 100%; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);">
-              <img src="assets/skills2.png" alt="Skills Additional" loading="lazy" decoding="async"
-                style="width: 100%; height: 230px; object-fit: cover; filter: brightness(1.2) saturate(1.1); display: block; transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);"
-                onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'"
-                onerror="this.style.display='none'" />
-            </div>
-
           </div>
 
-          <!-- RIGHT: skill rows -->
-          <div class="skills-right-col"
-            style="display: flex; flex-direction: column; gap: 2.2rem; margin-top: -0.5rem;">
-
-            <div class="skills-grid" id="skills-grid">
-              <div style="color:var(--gray); font-family:var(--font-mono); font-size:0.8rem;">Loading skills...</div>
-            </div>
-
-
-          </div>
-
+          <p class="learn-close">Still learning, still shipping. I learn by <span id="learn-rotate">building</span>.</p>
+          <p class="learn-quote">&ldquo;A little knowledge removes a lot of ignorance.&rdquo; &mdash; Imam Ali (AS)</p>
         </div>
       </div>
     </section>
@@ -7427,8 +7492,8 @@
               <span class="hire-result-eyebrow">Good answer</span>
               <p class="hire-result-text">Send one line about what you are building. I read and reply to all of
                 them.</p>
-              <a class="hire-mail" href="mailto:sufyanshaikh111007@gmail.com" data-testid="hire-email-link">
-                <span>sufyanshaikh111007@gmail.com</span>
+              <a class="hire-mail" href="mailto:contact@sufyanahmed.com" data-testid="hire-email-link">
+                <span>contact@sufyanahmed.com</span>
                 <i aria-hidden="true">&rarr;</i>
               </a>
             </div>
@@ -7457,9 +7522,9 @@
         <footer>
           <div class="footer-logo">SUFYAN.</div>
           <ul class="footer-links">
-            <li><a href="https://github.com/sufyan428" target="_blank">GitHub</a></li>
-            <li><a href="#" onclick="alert('Coming soon  LinkedIn profile launching in a week!'); return false;"
-                target="_blank">LinkedIn</a></li>
+            <li><a href="https://github.com/sufyan428" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://linkedin.com/in/sufyanahmedshaikh" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="mailto:contact@sufyanahmed.com">contact@sufyanahmed.com</a></li>
           </ul>
           <p class="footer-copy">© 2024 Sufyan • Built with design systems + engineering craft.</p>
         </footer>
@@ -7923,12 +7988,17 @@
 
     // ===== CV DOWNLOAD =====
     async function loadCV() {
+      const btn = document.getElementById('cv-download-btn');
+      if (btn) {
+        btn.href = 'new%20cv.pdf';
+        btn.download = 'Sufyan_Ahmed_Shaikh_CV.pdf';
+      }
       if (!db) return;
       try {
         const { data } = await db.from('cv').select('*').single();
         if (data?.file_url) {
-          document.getElementById('cv-download-btn').href = data.file_url;
-          document.getElementById('cv-download-btn').download = data.file_name;
+          btn.href = data.file_url;
+          if (data.file_name) btn.download = data.file_name;
         }
       } catch (e) { }
     }
@@ -8016,6 +8086,59 @@
       initSkillsTypewriter();
     }
 
+    // ===== LEARNINGS: animated words =====
+    function initLearningsStory() {
+      const story = document.getElementById('learn-story');
+      if (!story || story.dataset.ready) return;
+      story.dataset.ready = '1';
+
+      // wrap every word in a span (keeps <em class="k"> keyword wrappers)
+      let n = 0;
+      const wrap = (node) => {
+        Array.from(node.childNodes).forEach((child) => {
+          if (child.nodeType === 3) {
+            const frag = document.createDocumentFragment();
+            child.textContent.split(/(\s+)/).forEach((part) => {
+              if (!part) return;
+              if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+              const span = document.createElement('span');
+              span.className = 'w';
+              span.textContent = part;
+              span.style.transitionDelay = (n++ * 28) + 'ms';
+              frag.appendChild(span);
+            });
+            node.replaceChild(frag, child);
+          } else if (child.nodeType === 1) { wrap(child); }
+        });
+      };
+
+      const blocks = story.querySelectorAll('.learn-anim');
+      blocks.forEach((b) => { n = 0; wrap(b); });
+
+      const closeEl = story.querySelector('.learn-close');
+      const rot = document.getElementById('learn-rotate');
+      const words = ['building', 'breaking', 'researching', 'testing', 'shipping'];
+      let wi = 0, timer = null;
+
+      const reveal = () => {
+        blocks.forEach((b, i) => setTimeout(() => b.classList.add('lit'), i * 650));
+        setTimeout(() => closeEl && closeEl.classList.add('lit'), blocks.length * 650);
+        if (rot && !timer) {
+          timer = setInterval(() => {
+            rot.classList.add('swap');
+            setTimeout(() => { wi = (wi + 1) % words.length; rot.textContent = words[wi]; rot.classList.remove('swap'); }, 350);
+          }, 2200);
+        }
+      };
+
+      if (!('IntersectionObserver' in window)) { reveal(); return; }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { reveal(); io.disconnect(); } });
+      }, { threshold: 0.2 });
+      io.observe(story);
+    }
+    initLearningsStory();
+
     // ===== SKILLS TYPEWRITER — smooth fade =====
     function initSkillsTypewriter() {
       const el = document.getElementById('skills-tw-text');
@@ -8069,130 +8192,119 @@
     }
 
     function renderDemoProjects(cat) {
-      const demos = {
-        nextjs: [{ title: 'E-Commerce Store', description: 'Full stack ecommerce with cart and payments.', tags: ['Next.js', 'Stripe'], project_link: '#' }],
-        ai: [{ title: 'Hand Gesture Controller', description: 'Control your PC with hand gestures via MediaPipe.', tags: ['MediaPipe', 'Python'], project_link: '#' }],
-        python: [{ title: 'Data Analysis Tool', description: 'Visualize and analyze datasets with Pandas.', tags: ['Python', 'Pandas'], project_link: '#' }],
-        networking: [{ title: 'Network Monitor', description: 'Real-time bandwidth and device tracking.', tags: ['Python', 'Scapy'], project_link: '#' }],
-        tools: [{ title: 'Chrome Extension', description: 'Productivity tool for saving links and notes.', tags: ['JavaScript'], project_link: '#' }],
-        oracle: [{ title: 'Hospital DB', description: 'Complete hospital management system.', tags: ['Oracle', 'PL/SQL'], project_link: '#' }],
-      };
-
-      if (cat === 'all') {
-        renderProjects(Object.values(demos).flat());
-      } else {
-        renderProjects(demos[cat] || []);
-      }
+      const L = (title, image_url, project_link, vibe, category, tags, about, learning) => ({ title, image_url, project_link, vibe, category, tags, about, learning });
+      const all = [
+        L('FastForms Marketing Site', 'assets/projects/fastforms-marketing.jpg', 'https://www.fastforms.store/', 'experience', 'tools', ['Experience'], 'Public marketing website for FastForms, the digital form builder that replaces paperwork.', 'Worked on a live company website: responsive layout, clear messaging and shipping to production.'),
+        L('FastForms Main Site', 'assets/projects/fastforms.jpg', 'https://fastforms.co.uk/login', 'experience', 'tools', ['Experience'], 'Digital form builder that removes paperwork by moving business forms online.', 'Worked on a real production app: multi-step forms, validation and login.'),
+        L('Saaser MCP', 'assets/projects/saaser.jpg', 'https://github.com/sufyan428/saaser', 'custom', 'tools', ['MCP', 'AI'], 'Plugin that turns each feature you describe into engineering checks, then verifies the AI agent followed them. It makes no model calls.', 'Learned how to hook into a coding agent, give it context before it writes code and flag security holes before a commit.'),
+        L('DesignKit', 'assets/projects/designkit.jpg', 'https://github.com/sufyan428/designkit', 'custom', 'tools', ['Design', 'AI'], 'Plugin that gives an AI coding agent a design direction before it writes UI, then audits the result.', 'Learned context engineering: the right design knowledge at the right moment, without training a model.'),
+        L('Agents', 'assets/projects/agents.jpg', 'https://github.com/sufyan428/agents', 'custom', 'ai', ['Networking', 'AI'], '10-agent framework that monitors, secures and optimizes routers. Six agents are deterministic and make no AI calls.', 'Learned to keep core logic deterministic with AI as an optional helper, and to test against a simulated router.'),
+        L('NetWin', 'assets/projects/netwin.png', 'https://netwin-seven.vercel.app', 'custom', 'networking', ['Networking'], 'Network digital twin: model a topology, simulate failures, plan subnets and ask an AI network engineer about the impact, all offline.', 'Learned graph algorithms (Dijkstra and BFS) for what-if checks and how to build a node editor with React Flow.'),
+        L('HighZone', 'assets/projects/highzone.jpg', 'https://highzone-tau.vercel.app', 'custom', 'nextjs', ['Next.js', 'Supabase'], 'Movie community for cinephiles with edits, reviews, debates and actor journeys.', 'Built with Next.js, Tailwind and Supabase; learned community content with admin moderation.'),
+        L('PitchPK', 'assets/projects/pitchpk.jpg', 'https://pitchpk-eight.vercel.app', 'custom', 'nextjs', ['Next.js', 'Supabase'], 'Startup and investor marketplace where founders publish pitches and talk to investors in private deal rooms.', 'Learned Supabase Auth, Realtime messaging and Storage with the Next.js App Router.'),
+        L('Property Finder', 'assets/projects/finder.jpg', 'https://hh-two-delta.vercel.app', 'custom', 'nextjs', ['Next.js', 'Data'], 'Property finder that scores Karachi neighbourhoods out of 10 using live listings from Zameen, hamariweb and OLX.', 'Learned to merge and de-duplicate data from several sources and show where each number comes from.'),
+        L('Sindh Swart', 'assets/projects/sindh-swart.jpg', 'https://sindh-swart.vercel.app/', 'custom', 'nextjs', ['Next.js', 'Prisma'], 'Cinematic website about Sindh heritage with galleries, Sufi poetry, user submissions and an admin panel.', 'Learned NextAuth sign-in, a Prisma database, an admin approval flow and Framer Motion animation.'),
+        L('Coming Soon', 'assets/projects/coming-soon.jpg', '#', '', 'tools', [], '', '')
+      ];
+      renderProjects(!cat || cat === 'all' ? all : all.filter(p => p.category === cat));
     }
 
     const PROJECT_DETAILS = {
-      "Packet Analyzer": {
-        about: "Low-level packet sniffer that inspects live TCP and UDP traffic to diagnose connection drops.",
-        learning: "Learned raw socket programming in Python and decoding binary packet headers into Wireshark frames."
-      },
-      "WordPress Theme": {
-        about: "Custom modular theme featuring dynamic page-builder sections and complete WooCommerce integration.",
-        learning: "Mastered PHP template hierarchy, custom action hooks, and query caching to keep loads under 1s."
-      },
-      "Chrome Extension": {
-        about: "Productivity utility enabling instant tab searching, highlighted text capture, and structured notes.",
-        learning: "Learned Manifest V3 service workers, background message passing, and secure storage synchronization."
-      },
-      "Hospital Management DB": {
-        about: "Relational database system managing patient admissions, doctor schedules, appointments, and billing audits.",
-        learning: "Mastered 3NF relational schema design, complex PL/SQL stored procedures, and audit triggers."
-      },
-      "Inventory System": {
-        about: "Enterprise inventory database automating reorder thresholds, supplier tracking, and batch dispatch logs.",
-        learning: "Learned ACID transaction isolation levels, compound B-tree indexing, and race condition prevention."
-      },
       "Ninja App": {
-        about: "Fast-paced web application built with responsive component layouts and dynamic client-side state handling.",
-        learning: "Mastered fine-grained React render optimization, building custom hooks for loops, and Tailwind CSS."
+        about: "School admission and events portal with teacher profiles, class updates, and online application forms.",
+        learning: "Built dynamic routes in Next.js and handled form validation errors gracefully for parents applying online."
       },
       "HighZone": {
-        about: "Scalable cloud-ready web platform engineered with server-side rendering and responsive modular UI components.",
-        learning: "Learned Next.js App Router streaming architecture, server action mutations, and edge caching on Vercel."
+        about: "Community platform for cinema lovers to share short video edits, reviews, and film debates.",
+        learning: "Handled video embeds, responsive grid layouts, and managed search filtering on the client without lag."
       },
       "El Indol": {
-        about: "Dynamic interactive web experience focused on fluid user journeys, rich transitions, and modern layouts.",
-        learning: "Gained hands-on experience building mobile-first CSS grid layouts, theme variables, and cross-browser flex."
+        about: "Product catalog and showcase for an electrical fixtures and industrial supply distributor.",
+        learning: "Practiced organizing a large product catalog with category filters and clean card layouts in Tailwind."
       },
       "WeConnect": {
-        about: "Collaborative community platform connecting developers and innovators through discussion feeds and tools.",
-        learning: "Learned client-side optimistic UI updates, third-party authentication tokens, and Netlify CI/CD."
+        about: "Collaborative student workspace with real-time room chat, shared notes, and task boards.",
+        learning: "Connected Supabase auth and real-time database listeners; learned how to clean up subscriptions to avoid memory leaks."
       },
       "HH Platform": {
-        about: "High-performance web portal built with end-to-end type safety, structured data tables, and clean navigation.",
-        learning: "Mastered strict TypeScript generics, API error boundary wrapping, and runtime type regression testing."
+        about: "Real estate valuation and property calculator tailored specifically for Karachi plots and apartments.",
+        learning: "Learned how to calculate area conversions (Sq Yards, Marla, Sq Ft) in JavaScript and render clean pricing tables."
+      },
+      "Marla": {
+        about: "Real estate valuation and property calculator tailored specifically for Karachi plots and apartments.",
+        learning: "Learned how to calculate area conversions (Sq Yards, Marla, Sq Ft) in JavaScript and render clean pricing tables."
       },
       "NetWin": {
-        about: "Network utility suite for diagnosing DNS latency, ping health, and system port availability from the web.",
-        learning: "Learned asynchronous network socket polling, handling network timeouts gracefully with visual badges."
+        about: "Browser-based network helper to test endpoint ping latency, DNS response times, and connection health.",
+        learning: "Discovered how browser CORS restrictions affect network probing and built async timeout handlers."
       },
       "PitchPK": {
-        about: "Startup pitch showcase where founders present venture ideas and collect investor community votes.",
-        learning: "Learned concurrent voting state protection, state persistence across page transitions, and form UX."
+        about: "Community showcase where Pakistani founders post startup elevator pitches to gather peer feedback and upvotes.",
+        learning: "Handled optimistic UI updates so upvote buttons feel instant while syncing with the database in the background."
       },
       "WeConnect Coral": {
-        about: "Modern service ecosystem interface showcasing connected tools, user directories, and live activity streams.",
-        learning: "Mastered component CSS isolation, combining rich micro-animations with 95+ Lighthouse performance scores."
+        about: "Modern landing page and product onboarding tour designed for the WeConnect platform.",
+        learning: "Tuned page load speed, web font loading, and mobile navigation drawer interactions."
       },
       "FastForms": {
-        about: "B2B SaaS platform digitizing complex multi-step enterprise intake forms into secure online workflows.",
-        learning: "Mastered complex dynamic form state serialization, multi-tenant DB isolation, and Zod schema validation."
+        about: "Business form digitizer replacing paper intake sheets with guided, mobile-friendly web forms.",
+        learning: "Implemented multi-step wizard state in React and wrote validation rules for custom form fields."
       },
       "Saaser": {
-        about: "Developer toolkit and boilerplate for scaffolding production-ready SaaS products fast.",
-        learning: "Learned how to design reusable SaaS architecture and build scalable starter templates."
+        about: "Production trust and review layer built for reviewing code generated by AI coding assistants.",
+        learning: "Explored AST parsing and rule checking to catch missing environment checks before committing code."
       },
       "DesignKit": {
-        about: "Modular UI component and design system kit built for fast and consistent prototyping.",
-        learning: "Learned how to build reusable component systems and manage CSS design tokens at scale."
+        about: "Lightweight Figma-inspired token library and reusable component set for rapid prototyping.",
+        learning: "Learned how to set up consistent design tokens (spacing, typography, color scales) in CSS variables."
       },
       "AI Agents": {
-        about: "10-agent autonomous networking system for monitoring, securing, and optimizing routers.",
-        learning: "Learned how to build multi-agent systems with deterministic logic and SNMP-based monitoring."
+        about: "Multi-agent routing prototype that monitors simulated network devices and flags outages.",
+        learning: "Experimented with chaining small specialized agent prompts instead of relying on one giant prompt."
       },
       "Router Agents": {
-        about: "10-agent autonomous networking system for monitoring, securing, and optimizing routers.",
-        learning: "Learned how to build multi-agent systems with deterministic logic and SNMP-based monitoring."
+        about: "Multi-agent routing prototype that monitors simulated network devices and flags outages.",
+        learning: "Experimented with chaining small specialized agent prompts instead of relying on one giant prompt."
       },
       "routeragent": {
-        about: "10-agent autonomous networking system for monitoring, securing, and optimizing routers.",
-        learning: "Learned how to build multi-agent systems with deterministic logic and SNMP-based monitoring."
+        about: "Multi-agent routing prototype that monitors simulated network devices and flags outages.",
+        learning: "Experimented with chaining small specialized agent prompts instead of relying on one giant prompt."
       },
       "Sindh Swart": {
-        about: "Cultural heritage preservation platform featuring interactive historical map explorations and artifact archives.",
-        learning: "Learned Mapbox GL JS vector tile layers, handling geospatial GeoJSON coordinates, and high-res image loading."
+        about: "Cultural heritage explorer highlighting historical monuments and archival maps of Sindh.",
+        learning: "Worked with Leaflet / Mapbox tile layers and optimized high-resolution architectural photo loading."
       },
       "Checker Sigma": {
-        about: "AI-driven academic toolkit offering automated CV structure auditing and rubric-based exam grading evaluations.",
-        learning: "Mastered prompt engineering with strict JSON output schemas, chunking long docs, and low-latency streaming."
+        about: "Automated review tool that scans student resumes against internship job descriptions and suggests fixes.",
+        learning: "Learned how to stream OpenAI API completions and parse structured JSON responses safely."
       },
       "GSAP Zeta": {
-        about: "Futuristic motion graphics laboratory showcasing 3D animated nodes, HUD interfaces, and kinetic scroll timelines.",
-        learning: "Mastered GSAP ScrollTrigger timeline sequencing, hardware-accelerated SVG matrix transforms, and 60fps performance."
+        about: "Experimental motion playground exploring kinetic typography, HUD overlays, and SVG timeline animations.",
+        learning: "Learned GSAP timeline chaining and how to avoid costly layout thrashing on heavy scroll animations."
       },
-      "E-Commerce Store": {
-        about: "Full-stack online store with product listings, dynamic cart, checkout flow, and inventory management.",
-        learning: "Mastered Supabase database schema design, cart state synchronization, and secure checkout architecture."
+      "Packet Analyzer": {
+        about: "Packet analysis and traffic inspection prototype tracking live network protocols.",
+        learning: "Explored TCP/UDP packet headers, socket streams, and basic payload decoders."
       },
-      "Hand Gesture Controller": {
-        about: "Computer vision interface mapping hand keypoints to PC cursor navigation and shortcut triggers.",
-        learning: "Learned MediaPipe landmark coordinate normalization and reducing webcam frame latency for 60fps tracking."
+      "WordPress Theme": {
+        about: "Custom responsive theme built from scratch with clean typography and modular PHP templates.",
+        learning: "Learned the WordPress template hierarchy, custom post types, and enqueueing scripts properly."
       },
-      "Data Analysis Tool": {
-        about: "Data visualization and transformation platform for parsing CSV datasets and plotting statistical charts.",
-        learning: "Learned automated Pandas vectorization, handling dirty data imputations, and charting dynamic distributions."
+      "Chrome Extension": {
+        about: "Browser extension utility for quick developer shortcuts and active tab DOM inspection.",
+        learning: "Learned Manifest V3 background service workers, content script messaging, and storage APIs."
       },
-      "Network Monitor": {
-        about: "Real-time network packet analyzer tracking live bandwidth throughput and discovering active subnet hosts.",
-        learning: "Learned low-level Scapy packet filtering, ARP table discovery, and thread-safe bandwidth metrics aggregation."
+      "Hospital Management DB": {
+        about: "Relational database schema managing patient records, doctor shifts, and appointments.",
+        learning: "Practiced foreign key constraints, indexing frequently queried fields, and writing stored procedures."
       },
       "Hospital DB": {
-        about: "Complete hospital management database system managing patients, doctors, appointments, and billing records.",
-        learning: "Mastered 3NF relational schema design, complex PL/SQL stored procedures, and audit triggers for data integrity."
+        about: "Relational database schema managing patient records, doctor shifts, and appointments.",
+        learning: "Practiced foreign key constraints, indexing frequently queried fields, and writing stored procedures."
+      },
+      "Inventory System": {
+        about: "Inventory and supply tracker tracking stock levels, low-quantity alerts, and order batches.",
+        learning: "Learned SQL transaction rollback logic, audit trigger logging, and tabular reports."
       }
     };
 
@@ -8209,10 +8321,10 @@
         if (lowerTitle.includes(k.toLowerCase()) || k.toLowerCase().includes(lowerTitle)) return v;
       }
       return {
-        about: p.description || 'Full-stack application engineered with modern web architecture and scalable services.',
+        about: p.description || 'Web application built with responsive components and modern frontend workflows.',
         learning: (p.tags && p.tags.length)
-          ? `Mastered production architecture, state optimization, and clean API integrations using ${p.tags.slice(0, 3).join(', ')}.`
-          : 'Gained hands-on experience in production deployment, modular component architecture, and responsive UI optimization.'
+          ? `Gained hands-on experience handling state, edge cases, and styling with ${p.tags.slice(0, 3).join(', ')}.`
+          : 'Learned practical component design, error boundary handling, and responsive layout testing.'
       };
     }
 
@@ -8220,71 +8332,48 @@
       const grid = document.getElementById('projects-grid');
       const grid2 = document.getElementById('projects-grid-2');
 
-      // Card size classes cycle for dynamic bento-style layout
-      const sizeClasses = ['project-card--large', 'project-card--medium', 'project-card--small', 'project-card--wide', 'project-card--medium', 'project-card--large'];
+      // Card sizes (all 16:9) alternate for a bento rhythm
+      const sizeClasses = ['project-card--large', 'project-card--medium', 'project-card--wide', 'project-card--medium', 'project-card--large', 'project-card--wide'];
+
+      const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      // Split text into words so each word can animate in one after another on hover
+      const words = (text, delay) => esc(text).split(' ').map((w, i) =>
+        `<span class="pcx-w" style="--i:${i};--d:${delay}ms">${w}</span>`).join(' ');
 
       function buildCard(p, idx) {
         const sizeClass = sizeClasses[idx % sizeClasses.length];
-        const rawVibe = String(p.vibe || '').trim().toLowerCase();
-        const isVibed = rawVibe === 'vibed' || rawVibe === 'vibe coded' || rawVibe === 'vibe-coded';
-        
-        // Read directly from Supabase columns (about and learning)
-        let aboutText = (p.about || '').trim();
-        let learningText = (p.learning || p.learnings || '').trim();
+        const kind = String(p.vibe || '').trim().toLowerCase();
+        const kindLabel = kind === 'experience' ? 'Experience' : (kind === 'custom' ? 'Custom' : '');
+        const aboutText = (p.about || '').trim();
+        const learningText = (p.learning || p.learnings || '').trim();
+        const link = p.project_link || '#';
         const isComingSoon = !p.project_link || p.project_link === '#';
-
-        // Fallback specifically for Saaser, DesignKit, AI / Router Agents if columns were blank
-        const titleLower = (p.title || '').toLowerCase();
-        if (!aboutText || !learningText) {
-          if (titleLower.includes('saas') || titleLower.includes('design') || titleLower.includes('agent') || titleLower.includes('router')) {
-            const fallback = (typeof getProjectDetails === 'function') ? getProjectDetails(p) : null;
-            if (fallback) {
-              if (!aboutText) aboutText = (fallback.about || '').trim();
-              if (!learningText) learningText = (fallback.learning || '').trim();
-            }
-          }
-        }
-        
-        // Show hover card if project has about or learning, even if coming soon
-        const hasDetails = Boolean(aboutText.length > 0 || learningText.length > 0);
-
-        const catLabel = isVibed ? 'VIBED' : (p.category ? p.category.toUpperCase() : 'PROJECT');
-        const tags = (p.tags || []).slice(0, 2);
+        const isGithub = /github\.com/i.test(link);
+        const hasDetails = !isComingSoon && Boolean(aboutText || learningText);
+        const cta = isGithub ? 'View on GitHub' : 'Visit live site';
+        const tags = (p.tags || []).filter(t => !/^(experience|custom)$/i.test(t)).slice(0, 2);
+        const aboutWords = aboutText.split(' ').length;
 
         return `
-        <a class="project-card ${sizeClass}" href="${p.project_link || '#'}" target="${p.project_link && p.project_link !== '#' ? '_blank' : '_self'}" onclick="${!p.project_link || p.project_link === '#' ? 'event.preventDefault()' : ''}">
+        <a class="project-card ${sizeClass}${isComingSoon ? ' project-card--soon' : ''}" href="${esc(link)}" ${isComingSoon ? 'onclick="event.preventDefault()"' : 'target="_blank" rel="noopener noreferrer"'} aria-label="${esc(p.title)}">
           <div class="project-img-wrapper">
-            ${p.image_url ? `<img class="project-img" loading="lazy" decoding="async" src="${p.image_url}" alt="${p.title}" onload="if(window.applyImageBg) window.applyImageBg(this);" onerror="this.style.display='none'">` : `<div class="project-img-placeholder">🚀</div>`}
-            ${isVibed ? `<div class="project-signal is-vibed" aria-label="Vibe coded project"><span>Vibed</span></div>` : ''}
+            ${p.image_url ? `<img class="project-img" loading="lazy" decoding="async" src="${esc(p.image_url)}" alt="${esc(p.title)}" onerror="this.style.display='none'">` : `<div class="project-img-placeholder"></div>`}
+            ${kindLabel ? `<span class="project-kind project-kind--${kind}">${kindLabel}</span>` : ''}
           </div>
-          
           ${hasDetails ? `
-          <div class="project-netflix-card">
-            <div class="pnc-header">
-              <div class="pnc-title">${p.title}</div>
-              <span class="pnc-category ${isVibed ? 'pnc-category--vibed' : ''}">${catLabel}</span>
+          <div class="pcx">
+            <span class="pcx-bar"></span>
+            <div class="pcx-head">
+              <span class="pcx-title">${esc(p.title)}</span>
+              <span class="pcx-kind pcx-kind--${kind}">${kindLabel}</span>
             </div>
-            <div class="pnc-body">
-              ${aboutText ? `
-              <div class="pnc-block">
-                <div class="pnc-label-row">
-                  <span class="pnc-badge">About</span>
-                </div>
-                <p class="pnc-text">${aboutText}</p>
-              </div>` : ''}
-              ${learningText ? `
-              <div class="pnc-block">
-                <div class="pnc-label-row">
-                  <span class="pnc-badge pnc-badge--learning">Learning</span>
-                </div>
-                <p class="pnc-text pnc-text--learning">${learningText}</p>
-              </div>` : ''}
+            <div class="pcx-body">
+              ${aboutText ? `<div class="pcx-sec"><span class="pcx-lab">What it is</span><p class="pcx-p">${words(aboutText, 240)}</p></div>` : ''}
+              ${learningText ? `<div class="pcx-sec"><span class="pcx-lab pcx-lab--b">What I learned</span><p class="pcx-p">${words(learningText, 240 + aboutWords * 22 + 120)}</p></div>` : ''}
             </div>
-            <div class="pnc-footer">
-              <div class="pnc-tags">
-                ${tags.map(t => `<span class="pnc-tag">${t}</span>`).join('')}
-              </div>
-              <span class="pnc-cta">${isComingSoon ? '🔜 Coming Soon' : 'View Project &rarr;'}</span>
+            <div class="pcx-foot">
+              <span class="pcx-tags">${tags.map(t => `<i>${esc(t)}</i>`).join('')}</span>
+              <span class="pcx-cta">${cta} <b>&rarr;</b></span>
             </div>
           </div>` : ''}
         </a>`;
@@ -8322,76 +8411,93 @@
       renderBlogs([
         {
           id: 1,
-          title: 'Vibe-Coding a Real Product with Supabase',
-          slug: 'vibe-coding-a-real-product-with-supabase',
-          excerpt: 'How I turn a rough idea into a real product while AI accelerates the build and Supabase gives the interface a dependable backend.',
-          cover_image: 'assets/blogs/vibe-supabase.jpg',
-          tags: ['Vibe coding', 'Supabase', 'Build log'],
-          read_time: 14,
+          title: 'Planning Systems With AI Before Writing Code',
+          slug: 'planning-systems-with-ai-before-code',
+          excerpt: 'Why jumping straight into prompt-coding creates messy edge cases, and how sketching data schemas and user flows in markdown first saves hours.',
+          cover_image: 'assets/blogs/blog1.jpg',
+          tags: ['AI Workflow', 'Architecture', 'Planning'],
+          read_time: 7,
           created_at: new Date(now).toISOString(),
-          content: `<p class="post-lede">Vibe coding is not about skipping the hard parts. For me, it is about getting an idea on screen quickly enough that I can finally see what the hard parts actually are.</p>
-            <h3>The first version starts with a feeling</h3>
-            <p>I usually begin with a rough sentence, a screen in my head, or a problem that feels annoying enough to solve. AI helps me turn that feeling into a working interface before I lose the thread. I can describe a flow, ask for a first pass, run it, and react to something real instead of arguing with an empty file.</p>
-            <p>That first version is deliberately imperfect. It gives me something to click, something to break, and something to show. Once the idea has a shape, I can tell the difference between a problem in the product and a problem in the implementation.</p>
-            <h3>Supabase gives the idea a backbone</h3>
-            <p>The moment a product needs accounts, saved data, messages, storage, or an admin view, the fun prototype needs a reliable backend. Supabase is the layer I reach for because the database, authentication, storage, and realtime pieces fit together without making me build an entire backend from zero.</p>
-            <p>I define the tables first, keep relationships readable, and let the frontend talk to the database through a small set of queries. The UI can keep changing while the product still has a dependable source of truth. That separation is what makes fast experimentation feel safe instead of fragile.</p>
-            <h3>AI moves quickly; I still make the decisions</h3>
-            <p>AI is useful for scaffolding, debugging, naming, and explaining an unfamiliar error. It is not the product owner. I still decide what the user should see, which data is worth keeping, what should be public, and where permissions need to be strict.</p>
-            <p>My best workflow is a loop: describe, build, test, question, simplify. I ask for alternatives when I am unsure, ask for explanations when a change is risky, and remove anything that makes the product harder to understand. The speed only matters when it leaves me with more clarity.</p>
-            <h3>From demo to something people can use</h3>
-            <p>The real shift happens when I stop polishing the screenshot and start testing the whole path. Can a new visitor understand the first action? Does a write fail gracefully? Can I inspect what happened later? Does the admin side make the product easier to run? Those questions turn a vibe into a product.</p>
-            <blockquote>The speed is exciting, but the craft is deciding what deserves to survive the first draft.</blockquote>
-            <p>That is why I like this stack. Vibe coding gets me moving, Supabase gives the build a backbone, and every real test makes the next version less imaginary.</p>`
+          content: `<p class="post-lede">When I first started using AI coding assistants, I would open an empty folder, write a quick prompt, and watch 200 lines of code appear. Within an hour, everything looked finished—until I clicked the second button and realized the auth state conflicted with the database schema.</p>
+            <h3>The illusion of instant velocity</h3>
+            <p>AI writes syntax faster than any human, but it does not know what you actually want until you define the boundaries. If you prompt without a blueprint, the model guesses your data model, invents API routes on the fly, and creates circular state dependencies that are painful to debug later.</p>
+            <p>I learned this the hard way on a multi-step form project. The AI generated a multi-tab component, but every tab managed its own independent state. Syncing that back to a PostgreSQL table turned into a nightmare of prop-drilling and race conditions.</p>
+            <h3>The 20-minute markdown blueprint</h3>
+            <p>Now, before I generate a single line of React or Next.js code, I write a simple markdown document:</p>
+            <ul>
+              <li><strong>Entities & Database Tables:</strong> What columns exist? Which IDs are foreign keys?</li>
+              <li><strong>User Journeys:</strong> What happens when a user signs up, logs in, or submits an empty form?</li>
+              <li><strong>Edge Cases:</strong> What happens when the network drops or Supabase returns a 403?</li>
+            </ul>
+            <p>Giving that markdown document to the AI as context completely transforms the output. The components share clean types, the API routes match the database tables, and we spend our time polishing the user experience instead of untangling broken state.</p>
+            <blockquote>Planning first turns AI from an unpredictable generator into a precise implementation partner.</blockquote>`
         },
         {
           id: 2,
-          title: 'The Build Is Not Finished When the UI Looks Finished',
-          slug: 'the-build-is-not-finished-when-the-ui-looks-finished',
-          excerpt: 'A practical note on deployment, GitHub, and the quiet details that make a project feel trustworthy after the first demo.',
-          cover_image: 'assets/blogs/shipping-github.jpg',
-          tags: ['Shipping', 'GitHub', 'Deployment'],
-          read_time: 9,
+          title: 'Supabase for Beginners: Mistakes I Made with Auth, RLS & Keys',
+          slug: 'supabase-beginners-mistakes-with-auth-rls-keys',
+          excerpt: 'From leaking service role keys to wondering why queries returned empty arrays—what I learned setting up production Postgres backends.',
+          cover_image: 'assets/blogs/blog2.jpg',
+          tags: ['Supabase', 'Auth & RLS', 'Postgres'],
+          read_time: 8,
           created_at: new Date(now - 86400000).toISOString(),
-          content: `<p class="post-lede">A polished screen is a promise. Deployment, source control, and a clear data path are how I keep that promise after the first demo.</p>
-            <h3>Make the next change easy</h3>
-            <p>I try to leave every project with a clear README, focused commits, and a deployment path I can explain. Good GitHub habits are not decoration; they reduce the cost of returning to a project two weeks later and wondering what I was thinking.</p>
-            <p>I keep the important decisions close to the code: what the app does, which environment variables it needs, where data lives, and how to recover when something fails. Future me is still a real developer on the team, so I try to leave that teammate a useful handoff.</p>
-            <h3>Ship small, observe, improve</h3>
-            <p>Small releases expose real problems earlier. I would rather learn from a narrow, working feature than hide uncertainty inside a giant launch. A live project teaches me things a local preview cannot: where people hesitate, which writes fail, and which details actually earn trust.</p>
-            <p>For me, “done” means the next person can understand the project, the user can complete the main action, and I can make the next change without fear.</p>`
+          content: `<p class="post-lede">Supabase made backend development accessible to me as a junior frontend developer. But like any powerful tool, it has a few quiet gotchas that cost me hours of head-scratching when I first started.</p>
+            <h3>1. The empty array mystery (Row Level Security)</h3>
+            <p>My first week with Supabase, I created a <code>profiles</code> table, inserted rows in the dashboard, and called <code>.from('profiles').select('*')</code> in my app. The request succeeded with status 200—but the returned array was completely empty: <code>[]</code>.</p>
+            <p>No error message. No failure log. Just silence. It turned out RLS was enabled, but I had not added a <code>SELECT</code> policy allowing public or authenticated users to read rows. Once I learned that RLS fails silently for security, adding explicit policies like <code>auth.uid() = user_id</code> became second nature.</p>
+            <h3>2. Service Role Key vs. Anon Key</h3>
+            <p>In local development, it is tempting to use the <code>service_role</code> key whenever permissions get tricky because it bypasses all RLS checks. But putting that key in a client-side <code>.env</code> file gives every visitor full administrative access to your entire database.</p>
+            <p>Learning the difference was a big milestone: the <code>anon</code> key belongs in the browser with strict RLS policies, while the <code>service_role</code> key must stay strictly in secure server actions or backend microservices.</p>
+            <h3>3. Unsubscribing from Realtime channels</h3>
+            <p>Realtime websocket subscriptions are one of Supabase's best features, but forgetting to clean them up inside <code>useEffect</code> return functions creates duplicate listeners every time a user navigates between pages. Tracking and cleaning up channel subscriptions taught me how React lifecycle management works in practice.</p>`
         },
         {
           id: 3,
-          title: 'What I Learned Building with AI in the Loop',
-          slug: 'what-i-learned-building-with-ai-in-the-loop',
-          excerpt: 'The prompts, checks, and habits that help me use AI heavily without giving up ownership of the work.',
-          cover_image: 'assets/blogs/ai-workflow.jpg',
-          tags: ['AI workflow', 'Learning', 'Process'],
-          read_time: 10,
+          title: 'Manual & Script Testing: The Bugs AI Never Catches',
+          slug: 'manual-and-script-testing-bugs-ai-never-catches',
+          excerpt: 'AI writes neat unit tests with mock data, but real bugs hide in race conditions, slow 3G network drops, and mobile touch targets.',
+          cover_image: 'assets/blogs/blog3.jpg',
+          tags: ['Testing', 'QA', 'Automation'],
+          read_time: 8,
           created_at: new Date(now - 172800000).toISOString(),
-          content: `<p class="post-lede">Using AI every day has made me faster, but it has also made my standards more important.</p>
-            <h3>Ask for explanations, not just output</h3>
-            <p>When I ask AI to explain a decision, the result becomes something I can maintain. I use it as a second pair of eyes for bugs, edge cases, unfamiliar APIs, and the small assumptions that are easy to miss when I am moving quickly.</p>
-            <h3>Keep the final judgment human</h3>
-            <p>The code still needs to make sense to me, fit the product, and survive a real test. I read the important parts, check the data flow, and ask what happens when the happy path is not the path the user takes.</p>
-            <p>AI is most useful when it helps me think more clearly, not when it gives me permission to stop thinking. The goal is not to produce more code. The goal is to make better products with less wasted motion.</p>`
+          content: `<p class="post-lede">Whenever I ask an AI assistant to write tests, it produces clean, passing unit test suites. The mocks return immediately, edge cases are predictable, and every test turns green. But when real users open the app on their phones, things break.</p>
+            <h3>Where AI unit tests fall short</h3>
+            <p>Unit tests test code in isolation under ideal conditions. But the nastiest bugs happen at the intersection of timing, real network latencies, and unexpected user behavior:</p>
+            <ul>
+              <li><strong>Double-click submissions:</strong> Users tapping a submit button twice rapidly before the button enters a disabled loading state, creating duplicate rows in the database.</li>
+              <li><strong>Slow 3G dropouts:</strong> What happens when a user starts uploading an image on a flaky cellular connection and switches apps halfway through?</li>
+              <li><strong>Z-index & Mobile Viewport:</strong> Menus sliding under fixed headers, or virtual keyboards pushing input fields completely out of view.</li>
+            </ul>
+            <h3>Combining manual QA with lightweight scripts</h3>
+            <p>To catch these before shipping, I developed a simple verification routine:</p>
+            <ol>
+              <li><strong>Manual happy-path and break-path testing:</strong> Intentionally typing unexpected symbols into form fields, resizing the browser to narrow mobile viewports, and testing on real devices.</li>
+              <li><strong>Network throttling in Chrome DevTools:</strong> Throttling network speed to Slow 3G to see how skeleton loaders and spinners actually behave under stress.</li>
+              <li><strong>Lightweight automation scripts:</strong> Running small Node.js or Playwright scripts that test authentication flows and verify that critical UI elements render without console warnings.</li>
+            </ol>
+            <blockquote>Automated syntax checks are helpful, but clicking through the product like a skeptical user is irreplaceable.</blockquote>`
         },
         {
           id: 4,
-          title: 'Designing the Small Details People Actually Feel',
-          slug: 'designing-the-small-details-people-actually-feel',
-          excerpt: 'Why spacing, empty states, loading moments, and tiny interactions decide whether a product feels intentional.',
-          cover_image: 'assets/blogs/product-details.jpg',
-          tags: ['Product UI', 'Interaction', 'Craft'],
+          title: 'How I Pair-Program With AI Every Day',
+          slug: 'how-i-pair-program-with-ai-every-day',
+          excerpt: 'Treating AI like an experienced senior developer rather than an autopilot: reading diffs line-by-line, asking why, and keeping standards high.',
+          cover_image: 'assets/blogs/blog4.jpg',
+          tags: ['Pair Programming', 'AI Workflow', 'Junior Developer'],
           read_time: 8,
           created_at: new Date(now - 259200000).toISOString(),
-          content: `<p class="post-lede">People rarely describe a product by naming its spacing system, but they feel when the interface has been considered.</p>
-            <h3>Clarity is a feature</h3>
-            <p>I pay attention to the moments around the main action: what appears before the data arrives, what happens when there is nothing to show, and whether a button confirms that it heard the click. Those moments are small, but they are where uncertainty becomes confidence.</p>
-            <h3>Make the interface breathe</h3>
-            <p>Good visual rhythm gives every important thing room to be understood. I prefer a few strong surfaces, a clear type hierarchy, and motion that supports the action instead of competing with it.</p>
-            <p>The final polish is not decoration added at the end. It is the accumulation of choices that make a real product feel calm, deliberate, and ready to use.</p>`
+          content: `<p class="post-lede">As a junior developer entering the field during the AI wave, the biggest risk is becoming a passive copy-paster. When an assistant generates entire components in three seconds, it is easy to accept the code without understanding how it works.</p>
+            <h3>Treat AI as a pair programmer, not an autopilot</h3>
+            <p>The mental model that changed everything for me was treating AI as a patient senior developer sitting next to me. I do not say: "Build me an entire app." Instead, we work through problems together:</p>
+            <ul>
+              <li>"Why did you choose <code>useReducer</code> here instead of <code>useState</code>?"</li>
+              <li>"Explain what this regex pattern is matching and where it could fail."</li>
+              <li>"What happens if this API endpoint times out after 10 seconds?"</li>
+            </ul>
+            <p>Asking for explanations turns every coding session into a masterclass. Instead of just getting a working feature, I understand the trade-offs, the error boundaries, and the underlying mechanics.</p>
+            <h3>Reviewing every line before committing</h3>
+            <p>I have a strict rule: I never commit code that I cannot explain to another developer in plain English. If an AI suggests a solution with complex syntax or unfamiliar libraries, I ask it to simplify, or I test each piece step-by-step in a scratch script.</p>
+            <p>AI has not replaced the need to understand fundamentals like algorithms, CSS specificity, or relational databases. If anything, understanding fundamentals is what allows you to spot subtle hallucinations and build software that truly lasts.</p>`
         }
       ]);
     }
@@ -8411,16 +8517,16 @@
       if (!_blogPosts.length) { grid.innerHTML = ''; return; }
 
       const cards = _blogPosts.map((blog, index) => {
-        const topic = ((blog.tags || [])[0] || 'Essay').toLowerCase().replace(/[^a-z0-9]+/g, '-');
-        const fallbackArt = `<div class="blog-card-art blog-card-art--${topic}"><div class="blog-card-art-grid"></div></div>`;
+        const topic = ((blog.tags || [])[0] || 'this article');
+        const fallbackArt = `<div class="blog-card-art blog-card-art--${topic.toLowerCase().replace(/[^a-z0-9]+/g, '-')}"><div class="blog-card-art-grid"></div></div>`;
         const image = blog.cover_image
-          ? `<img src="${esc(blog.cover_image)}" alt="" loading="lazy" decoding="async" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+          ? `<img src="${esc(blog.cover_image)}" alt="${esc(blog.title)}" loading="lazy" decoding="async" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
           : '';
         return `
           <article class="blog-card" data-blog-index="${index}" data-testid="blog-card-${index}" role="link" tabindex="0" aria-label="Read: ${esc(blog.title)}">
             <div class="blog-card-media">${image}${fallbackArt}</div>
-            <h3 class="blog-card-title">${esc(blog.title)}</h3>
-            <button class="blog-card-read" type="button" tabindex="-1">Read all <b aria-hidden="true">&rarr;</b></button>
+            <div class="blog-card-shade"></div>
+            <span class="blog-card-read">Read about ${esc(topic)} <b aria-hidden="true">&rarr;</b></span>
           </article>`;
       }).join('');
 
@@ -8558,6 +8664,7 @@
 
                 PERSONAL KNOWLEDGE BASE (from your training manual):
                 - Identity: AI Developer, Full-Stack Engineer, SMIU Software Engineering student.
+                - Contact: contact@sufyanahmed.com | LinkedIn: linkedin.com/in/sufyanahmedshaikh | GitHub: github.com/sufyan428
                 - Education: SMIU (current university), SM Science College (Intermediate), Educators (school).
                 - Personality: Passionate about code from scratch (dislikes no-code/drag-and-drop), cinephile (cinema enthusiast), football fan, and chai lover.
                 - Skills: Python, Next.js, React, NestJS, Express, Supabase, Mobile Dev, AI/ML.
@@ -8741,7 +8848,7 @@
       const sufyanInfoKeywords = ['github', 'linkedin', 'portfolio', 'your github', 'your link', 'your contact', 'your email', 'your number', 'your project', 'your skill', 'your work', 'your cv', 'your resume', 'social media', 'instagram', 'twitter', 'account'];
       const asksSufyanInfo = sufyanInfoKeywords.some(k => lower.includes(k));
       if (asksSufyanInfo) {
-        return "For Sufyan's links, accounts, and work — head to the homepage. His chatbot there has everything you need.";
+        return "You can reach Sufyan directly at contact@sufyanahmed.com, connect on LinkedIn at linkedin.com/in/sufyanahmedshaikh, or explore his GitHub at github.com/sufyan428! You can also leave a message right here.";
       }
 
       // Price / cost / rate

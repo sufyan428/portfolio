@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin — Sufyan Portfolio</title>
+  <meta name="robots" content="noindex, nofollow, noarchive"/>
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+  const CONFIG = {
+    SUPABASE_URL: "https://aruioktruprmbwqkddlq.supabase.co",
+    SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFydWlva3RydXBybWJ3cWtkZGxxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc3NTAxNTEsImV4cCI6MjEwMzMyNjE1MX0.9MTFA03rKRMF1lhYUwoR4PSKW9p-SjwRofsJzNLIgdE",
+    ADMIN_EMAIL: "sufyanshaikh111007@gmail.com",
+    SITE_NAME: "Sufyan",
+    SITE_URL: "https://sufyan.site",
+  };
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #060608;
+      --surface: #0e0e14;
+      --card: #13131c;
+      --border: rgba(255,255,255,0.08);
+      --border-accent: rgba(165,180,252,0.3);
+      --white: #f5f5f7;
+      --gray: #888899;
+      --green: #4ade80;
+      --red: #f87171;
+      --yellow: #fbbf24;
+      --accent: #818cf8;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body: 'Outfit', sans-serif;
+      --font-mono: 'DM Mono', monospace;
+    }
+    body { font-family: var(--font-body); background: var(--bg); color: var(--white); min-height: 100vh; }
+
+    /* ===== LOGIN / OTP SCREEN ===== */
+    #login-screen {
+      position: fixed; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle at center, #11111d 0%, #060608 100%);
+      z-index: 100;
+      padding: 1.5rem;
+    }
+    .login-box {
+      width: 100%;
+      max-width: 420px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 3rem 2.5rem;
+      background: rgba(14, 14, 20, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.05);
+      text-align: center;
+      position: relative;
+    }
+    .login-box::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 15%; right: 15%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+    .login-logo {
+      font-family: var(--font-display);
+      font-size: 2.8rem;
+      letter-spacing: 0.15em;
+      margin-bottom: 0.4rem;
+      background: linear-gradient(135deg, #fff 40%, #a5b4fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .login-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--gray);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+    .login-form-step { display: none; }
+    .login-form-step.active { display: block; }
+    .input-group {
+      text-align: left;
+      margin-bottom: 1.2rem;
+    }
+    .input-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+    }
+    .login-input {
+      width: 100%;
+      background: rgba(0,0,0,0.4);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      outline: none;
+      padding: 0.9rem 1rem;
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .login-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.15);
+    }
+    .otp-input {
+      font-family: var(--font-mono);
+      letter-spacing: 0.45em;
+      font-size: 1.5rem;
+      text-align: center;
+      font-weight: 600;
+    }
+    .login-btn {
+      width: 100%;
+      padding: 0.95rem;
+      background: var(--white);
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .login-btn:hover { background: #e0e2ff; transform: translateY(-1px); }
+    .login-btn:active { transform: translateY(0); }
+    .login-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+    .login-msg {
+      margin-top: 1.2rem;
+      font-size: 0.82rem;
+      line-height: 1.4;
+      padding: 0.7rem 0.9rem;
+      border-radius: 6px;
+      display: none;
+    }
+    .login-msg--error {
+      display: block;
+      background: rgba(248, 113, 113, 0.1);
+      border: 1px solid rgba(248, 113, 113, 0.3);
+      color: var(--red);
+    }
+    .login-msg--success {
+      display: block;
+      background: rgba(74, 222, 128, 0.1);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      color: var(--green);
+    }
+    .resend-row {
+      margin-top: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+    .resend-btn {
+      background: none;
+      border: none;
+      color: var(--accent);
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-decoration: underline;
+    }
+    .resend-btn:disabled {
+      color: var(--gray);
+      text-decoration: none;
+      cursor: not-allowed;
+    }
+    .back-btn {
+      background: none;
+      border: none;
+      color: var(--gray);
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+    .back-btn:hover { color: var(--white); }
+
+    /* ===== ADMIN LAYOUT ===== */
+    #admin-screen { display: none; }
+    .admin-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 2rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      position: sticky; top: 0; z-index: 50;
+    }
+    .admin-logo {
+      font-family: var(--font-display);
+      font-size: 1.6rem; letter-spacing: 0.15em;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .admin-user-pill {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(129, 140, 248, 0.12);
+      border: 1px solid rgba(129, 140, 248, 0.3);
+      color: #c7d2fe;
+    }
+    .admin-nav-right { display: flex; gap: 1rem; align-items: center; }
+    .logout-btn {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--gray);
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.45rem 1rem;
+      cursor: pointer;
+      letter-spacing: 0.08em;
+      transition: all 0.2s;
+    }
+    .logout-btn:hover { color: var(--white); border-color: rgba(255,255,255,0.3); }
+    .live-badge {
+      display: flex; align-items: center; gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--green);
+    }
+    .live-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+    /* ===== STATS ROW ===== */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      border-bottom: 1px solid var(--border);
+      background: var(--border);
+    }
+    .stat-card {
+      background: var(--surface);
+      padding: 1.5rem 2rem;
+    }
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--gray);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* ===== MAIN CONTENT ===== */
+    .admin-content {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 0;
+      min-height: calc(100vh - 130px);
+    }
+    .admin-main {
+      padding: 2rem;
+      border-right: 1px solid var(--border);
+    }
+    .admin-sidebar { padding: 2rem; }
+
+    /* Tabs */
+    .admin-tabs {
+      display: flex; gap: 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 2rem;
+      width: fit-content;
+    }
+    .admin-tab {
+      padding: 0.7rem 1.4rem;
+      background: transparent;
+      border: none;
+      border-right: 1px solid var(--border);
+      color: var(--gray);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .admin-tab:last-child { border-right: none; }
+    .admin-tab.active { background: var(--white); color: #000; font-weight: 600; }
+    .admin-tab:hover:not(.active) { color: var(--white); }
+
+    /* Conversation list */
+    .conv-list { display: flex; flex-direction: column; gap: 0.6rem; }
+    .conv-item {
+      padding: 1rem 1.2rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--card);
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.2s;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .conv-item:hover { border-color: rgba(255,255,255,0.2); transform: translateX(2px); }
+    .conv-item.unread { border-left: 3px solid var(--green); }
+    .conv-left { flex: 1; }
+    .conv-session {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--gray);
+      margin-bottom: 0.3rem;
+    }
+    .conv-summary { font-size: 0.88rem; line-height: 1.4; color: #e5e5ec; }
+    .conv-badges { display: flex; gap: 0.4rem; margin-top: 0.5rem; flex-wrap: wrap; }
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      letter-spacing: 0.05em;
+    }
+    .badge-suggestion { border: 1px solid var(--yellow); color: var(--yellow); background: rgba(251,191,36,0.06); }
+    .badge-bug { border: 1px solid var(--red); color: var(--red); background: rgba(248,113,113,0.06); }
+    .badge-unread { border: 1px solid var(--green); color: var(--green); background: rgba(74,222,128,0.06); }
+    .conv-right {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--gray);
+      white-space: nowrap;
+      margin-left: 1rem;
+    }
+    .conv-count {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--white);
+      text-align: right;
+    }
+
+    /* Chat Detail View */
+    #chat-detail-view { display: none; }
+    #chat-detail-view.active { display: block; }
+    .back-nav-btn {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--gray);
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex; align-items: center; gap: 0.4rem;
+      margin-bottom: 1.5rem;
+    }
+    .back-nav-btn:hover { color: var(--white); }
+    .chat-detail-meta {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--gray);
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .chat-msgs-admin {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-height: 60vh;
+      overflow-y: auto;
+      padding-right: 0.5rem;
+    }
+    .admin-msg {
+      max-width: 80%;
+      padding: 0.85rem 1.1rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    .admin-msg.user-msg {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      color: var(--white);
+    }
+    .admin-msg.bot-msg {
+      background: rgba(129, 140, 248, 0.1);
+      border: 1px solid rgba(129, 140, 248, 0.25);
+      color: #e0e7ff;
+    }
+    .admin-msg-time {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--gray);
+      margin-top: 0.3rem;
+    }
+
+    /* Suggestions sidebar */
+    .sidebar-title {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      color: var(--gray);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .suggestion-list { display: flex; flex-direction: column; gap: 0.8rem; }
+    .suggestion-item {
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--card);
+    }
+    .suggestion-item.unread { border-left: 3px solid var(--yellow); }
+    .sug-text { font-size: 0.85rem; line-height: 1.4; margin-bottom: 0.5rem; color: #f0f0f5; }
+    .sug-meta {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--gray);
+      margin-bottom: 0.6rem;
+    }
+    .mark-read-btn {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--white);
+      padding: 0.25rem 0.6rem;
+      cursor: pointer;
+    }
+    .mark-read-btn:hover { border-color: var(--white); }
+
+    /* Newsletter Tab */
+    #tab-newsletter { display: none; }
+    .nl-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .nl-item {
+      padding: 0.9rem 1.2rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    .empty-state {
+      padding: 3rem 1rem;
+      text-align: center;
+      color: var(--gray);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+    }
+
+    @media (max-width: 900px) {
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .admin-content { grid-template-columns: 1fr; }
+      .admin-main { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- LOGIN / OTP GATE -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-logo">SUFYAN.</div>
+    <div class="login-sub">Authorized Administrator Portal</div>
+
+    <!-- Step 1: Request OTP -->
+    <div class="login-form-step active" id="step-email">
+      <div class="input-group">
+        <label class="input-label" for="email-input">Admin Email Address</label>
+        <input class="login-input" id="email-input" type="email" placeholder="sufyanshaikh111007@gmail.com" autocomplete="email" required />
+      </div>
+      <button class="login-btn" id="send-otp-btn" type="button" onclick="sendOtpCode()">
+        <span>Send Verification Code</span> &rarr;
+      </button>
+    </div>
+
+    <!-- Step 2: Enter OTP -->
+    <div class="login-form-step" id="step-otp">
+      <div class="input-group">
+        <label class="input-label" for="otp-input">6-Digit Verification Code</label>
+        <input class="login-input otp-input" id="otp-input" type="text" maxlength="6" inputmode="numeric" placeholder="------" autocomplete="one-time-code" />
+      </div>
+      <button class="login-btn" id="verify-otp-btn" type="button" onclick="verifyOtpCode()">
+        <span>Verify &amp; Enter Dashboard</span> &rarr;
+      </button>
+
+      <div class="resend-row">
+        <button class="back-btn" type="button" onclick="goToStep('email')">&larr; Change email</button>
+        <button class="resend-btn" id="resend-btn" type="button" onclick="sendOtpCode()" disabled>Resend in <span id="timer-count">60</span>s</button>
+      </div>
+    </div>
+
+    <!-- Status feedback -->
+    <div class="login-msg" id="login-msg"></div>
+  </div>
+</div>
+
+<!-- ADMIN SCREEN -->
+<div id="admin-screen">
+  <div class="admin-nav">
+    <div class="admin-logo">
+      <span>ADMIN PORTAL</span>
+      <span class="admin-user-pill" id="admin-user-email">sufyanshaikh111007@gmail.com</span>
+    </div>
+    <div class="admin-nav-right">
+      <div class="live-badge">
+        <span class="live-dot"></span>
+        <span>SUPABASE REALTIME LIVE</span>
+      </div>
+      <button class="logout-btn" type="button" onclick="logoutAdmin()">Sign Out</button>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-label">Total Conversations</div>
+      <div class="stat-value" id="stat-chats">-</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Suggestions Received</div>
+      <div class="stat-value" id="stat-suggestions">-</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Newsletter Subscribers</div>
+      <div class="stat-value" id="stat-subs">-</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Unread Chats</div>
+      <div class="stat-value" id="stat-unread" style="color:var(--green)">-</div>
+    </div>
+  </div>
+
+  <div class="admin-content">
+    <div class="admin-main">
+      <div class="admin-tabs">
+        <button class="admin-tab active" type="button" onclick="switchTab('conversations', this)">Conversations</button>
+        <button class="admin-tab" type="button" onclick="switchTab('newsletter', this)">Newsletter Subscribers</button>
+      </div>
+
+      <!-- Tab 1: Conversations -->
+      <div id="tab-conversations">
+        <div id="conv-list-view">
+          <div class="conv-list" id="conv-list">
+            <div class="empty-state">Loading conversations...</div>
+          </div>
+        </div>
+
+        <div id="chat-detail-view">
+          <button class="back-nav-btn" type="button" onclick="backToList()">&larr; Back to all conversations</button>
+          <div class="chat-detail-meta" id="detail-meta"></div>
+          <div class="chat-msgs-admin" id="detail-messages"></div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Newsletter -->
+      <div id="tab-newsletter">
+        <div class="nl-list" id="nl-list">
+          <div class="empty-state">Loading subscribers...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar: Suggestions -->
+    <div class="admin-sidebar">
+      <div class="sidebar-title">VISITOR SUGGESTIONS</div>
+      <div class="suggestion-list" id="suggestion-list">
+        <div class="empty-state">Loading suggestions...</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let db = null;
+let currentEmail = '';
+let resendTimer = null;
+
+try {
+  if (window.supabase) {
+    db = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY);
+  }
+} catch(e) {
+  console.warn('Supabase initialization warning:', e.message);
+}
+
+// Enter key handlers
+document.getElementById('email-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') sendOtpCode();
+});
+document.getElementById('otp-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') verifyOtpCode();
+});
+
+function showMsg(text, type = 'error') {
+  const el = document.getElementById('login-msg');
+  el.className = `login-msg login-msg--${type}`;
+  el.textContent = text;
+}
+
+function clearMsg() {
+  const el = document.getElementById('login-msg');
+  el.className = 'login-msg';
+  el.textContent = '';
+}
+
+function goToStep(step) {
+  clearMsg();
+  document.getElementById('step-email').classList.toggle('active', step === 'email');
+  document.getElementById('step-otp').classList.toggle('active', step === 'otp');
+  if (step === 'otp') {
+    setTimeout(() => document.getElementById('otp-input').focus(), 100);
+  } else {
+    setTimeout(() => document.getElementById('email-input').focus(), 100);
+  }
+}
+
+async function sendOtpCode() {
+  clearMsg();
+  const email = (document.getElementById('email-input').value || '').trim().toLowerCase();
+
+  // Strict email authorization check
+  if (!email) {
+    showMsg('Please enter your email address to continue.');
+    return;
+  }
+  if (email !== CONFIG.ADMIN_EMAIL.toLowerCase()) {
+    showMsg('Unauthorized. Only the designated administrator can access this portal.', 'error');
+    return;
+  }
+
+  currentEmail = email;
+  const btn = document.getElementById('send-otp-btn');
+  btn.disabled = true;
+  btn.innerHTML = 'Sending Code...';
+
+  try {
+    const { error } = await db.auth.signInWithOtp({
+      email: currentEmail,
+      options: { shouldCreateUser: true }
+    });
+
+    if (error) {
+      showMsg(error.message || 'Failed to send OTP code. Please try again.', 'error');
+      btn.disabled = false;
+      btn.innerHTML = '<span>Send Verification Code</span> &rarr;';
+      return;
+    }
+
+    showMsg(`6-digit code sent to ${currentEmail}. Check your inbox.`, 'success');
+    goToStep('otp');
+    startResendCountdown(60);
+  } catch(err) {
+    showMsg('Error contacting auth server. Please check your network.', 'error');
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '<span>Send Verification Code</span> &rarr;';
+  }
+}
+
+async function verifyOtpCode() {
+  clearMsg();
+  const otp = (document.getElementById('otp-input').value || '').trim();
+
+  if (!otp || otp.length < 6) {
+    showMsg('Please enter the full 6-digit code received in your email.');
+    return;
+  }
+
+  const btn = document.getElementById('verify-otp-btn');
+  btn.disabled = true;
+  btn.innerHTML = 'Verifying...';
+
+  try {
+    const { data, error } = await db.auth.verifyOtp({
+      email: currentEmail,
+      token: otp,
+      type: 'email'
+    });
+
+    if (error || !data.session) {
+      showMsg(error?.message || 'Invalid or expired code. Please verify the code or request a new one.', 'error');
+      btn.disabled = false;
+      btn.innerHTML = '<span>Verify &amp; Enter Dashboard</span> &rarr;';
+      return;
+    }
+
+    // Success: authenticated with Supabase session
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('admin-screen').style.display = 'block';
+    document.getElementById('admin-user-email').textContent = data.user?.email || currentEmail;
+
+    loadAdminData();
+    subscribeRealtime();
+  } catch(err) {
+    showMsg('Verification failed. Please try again.', 'error');
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '<span>Verify &amp; Enter Dashboard</span> &rarr;';
+  }
+}
+
+function startResendCountdown(seconds) {
+  clearInterval(resendTimer);
+  const btn = document.getElementById('resend-btn');
+  const timerSpan = document.getElementById('timer-count');
+  btn.disabled = true;
+  let remaining = seconds;
+
+  resendTimer = setInterval(() => {
+    remaining--;
+    if (remaining <= 0) {
+      clearInterval(resendTimer);
+      btn.disabled = false;
+      btn.textContent = 'Resend Code';
+    } else {
+      timerSpan.textContent = remaining;
+    }
+  }, 1000);
+}
+
+async function logoutAdmin() {
+  if (db) {
+    try { await db.auth.signOut(); } catch(e){}
+  }
+  clearInterval(resendTimer);
+  location.reload();
+}
+
+// ===== DASHBOARD DATA LOADING =====
+async function loadAdminData() {
+  await Promise.all([
+    loadConversations(),
+    loadSuggestions(),
+    loadStats(),
+    loadNewsletter(),
+  ]);
+}
+
+async function loadStats() {
+  if (!db) return;
+  try {
+    const [convRes, sugRes, nlRes, unreadRes] = await Promise.all([
+      db.from('conversations').select('id', { count: 'exact' }),
+      db.from('suggestions').select('id', { count: 'exact' }),
+      db.from('newsletter').select('id', { count: 'exact' }).eq('is_active', true),
+      db.from('conversations').select('id', { count: 'exact' }).eq('is_read_by_admin', false),
+    ]);
+    document.getElementById('stat-chats').textContent = convRes.count || 0;
+    document.getElementById('stat-suggestions').textContent = sugRes.count || 0;
+    document.getElementById('stat-subs').textContent = nlRes.count || 0;
+    document.getElementById('stat-unread').textContent = unreadRes.count || 0;
+  } catch(e) {}
+}
+
+async function loadConversations() {
+  if (!db) {
+    document.getElementById('conv-list').innerHTML = '<div class="empty-state">Database not connected</div>';
+    return;
+  }
+  try {
+    const { data } = await db.from('conversations').select('*')
+      .order('last_message_at', { ascending: false }).limit(50);
+
+    if (!data || data.length === 0) {
+      document.getElementById('conv-list').innerHTML = '<div class="empty-state">No visitor conversations yet.</div>';
+      return;
+    }
+
+    document.getElementById('conv-list').innerHTML = data.map(c => `
+      <div class="conv-item ${!c.is_read_by_admin ? 'unread' : ''}" onclick="openConversation(${c.id})">
+        <div class="conv-left">
+          <div class="conv-session">${c.session_id} · ${new Date(c.started_at).toLocaleDateString()}</div>
+          <div class="conv-summary">${c.summary || 'Visitor conversation (click to read)'}</div>
+          <div class="conv-badges">
+            ${!c.is_read_by_admin ? '<span class="badge badge-unread">NEW</span>' : ''}
+            ${c.has_suggestion ? '<span class="badge badge-suggestion">💡 SUGGESTION</span>' : ''}
+            ${c.has_bug_report ? '<span class="badge badge-bug">🐛 BUG</span>' : ''}
+          </div>
+        </div>
+        <div class="conv-right">
+          <div class="conv-count">${c.message_count || 0}</div>
+          <div>msgs</div>
+        </div>
+      </div>
+    `).join('');
+  } catch(e) {
+    document.getElementById('conv-list').innerHTML = '<div class="empty-state">Unable to load conversations.</div>';
+  }
+}
+
+async function openConversation(convId) {
+  document.getElementById('conv-list-view').style.display = 'none';
+  document.getElementById('chat-detail-view').classList.add('active');
+
+  const { data: msgs } = await db.from('messages').select('*')
+    .eq('conversation_id', convId).order('created_at');
+  const { data: conv } = await db.from('conversations').select('*').eq('id', convId).single();
+
+  document.getElementById('detail-meta').textContent = `Session: ${conv?.session_id} · Started: ${new Date(conv?.started_at).toLocaleString()}`;
+  document.getElementById('detail-messages').innerHTML = (msgs || []).map(m => `
+    <div style="display:flex;flex-direction:column;align-items:${m.role === 'user' ? 'flex-start' : 'flex-end'}">
+      <div class="admin-msg ${m.role === 'user' ? 'user-msg' : 'bot-msg'}">
+        <div style="font-family:var(--font-mono);font-size:0.62rem;color:var(--gray);margin-bottom:0.3rem">${m.role === 'user' ? '👤 VISITOR' : '🤖 SUFYAN AI'}</div>
+        ${m.content}
+      </div>
+      <div class="admin-msg-time">${new Date(m.created_at).toLocaleTimeString()}</div>
+    </div>
+  `).join('');
+
+  // Mark as read
+  if (db) {
+    await db.from('conversations').update({ is_read_by_admin: true }).eq('id', convId);
+    loadStats();
+  }
+}
+
+function backToList() {
+  document.getElementById('conv-list-view').style.display = 'block';
+  document.getElementById('chat-detail-view').classList.remove('active');
+  loadConversations();
+}
+
+async function loadSuggestions() {
+  if (!db) return;
+  try {
+    const { data } = await db.from('suggestions').select('*').order('created_at', { ascending: false }).limit(20);
+    if (!data || data.length === 0) {
+      document.getElementById('suggestion-list').innerHTML = '<div class="empty-state">No suggestions yet</div>';
+      return;
+    }
+    document.getElementById('suggestion-list').innerHTML = data.map(s => `
+      <div class="suggestion-item ${!s.is_read ? 'unread' : ''}" id="sug-${s.id}">
+        <div class="sug-text">${s.suggestion_text}</div>
+        <div class="sug-meta">${new Date(s.created_at).toLocaleDateString()} · ${s.visitor_name}</div>
+        ${!s.is_read ? `<button class="mark-read-btn" type="button" onclick="markSuggestionRead(${s.id})">Mark read ✓</button>` : ''}
+      </div>
+    `).join('');
+  } catch(e) {}
+}
+
+async function markSuggestionRead(id) {
+  if (!db) return;
+  await db.from('suggestions').update({ is_read: true }).eq('id', id);
+  document.getElementById(`sug-${id}`)?.classList.remove('unread');
+  document.querySelector(`#sug-${id} .mark-read-btn`)?.remove();
+}
+
+async function loadNewsletter() {
+  if (!db) return;
+  try {
+    const { data } = await db.from('newsletter').select('*').eq('is_active', true).order('subscribed_at', { ascending: false });
+    if (!data || data.length === 0) {
+      document.getElementById('nl-list').innerHTML = '<div class="empty-state">No subscribers yet</div>';
+      return;
+    }
+    document.getElementById('nl-list').innerHTML = data.map(n => `
+      <div class="nl-item">
+        <span>${n.email}</span>
+        <span style="color:var(--gray)">${new Date(n.subscribed_at).toLocaleDateString()}</span>
+      </div>
+    `).join('');
+  } catch(e) {}
+}
+
+function switchTab(tab, btn) {
+  document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-conversations').style.display = tab === 'conversations' ? 'block' : 'none';
+  document.getElementById('tab-newsletter').style.display = tab === 'newsletter' ? 'block' : 'none';
+}
+
+function subscribeRealtime() {
+  if (!db) return;
+  db.channel('admin-realtime')
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'conversations' }, () => {
+      loadConversations(); loadStats();
+    })
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'suggestions' }, () => {
+      loadSuggestions(); loadStats();
+    })
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'newsletter' }, () => {
+      loadNewsletter(); loadStats();
+    })
+    .subscribe();
+}
+</script>
+</body>
+</html>
