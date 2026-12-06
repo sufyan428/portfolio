@@ -27,7 +27,7 @@
 
   <!-- Fonts -->
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Outfit:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Outfit:wght@400;500;600;700;800;900&family=Sora:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,500&display=swap"
     rel="stylesheet" />
 
   <!-- Supabase SDK -->
@@ -60,7 +60,7 @@
         const filename = img.src.split('/').pop().split('?')[0];
         if (window.bgColorsMap[filename]) {
           img.style.backgroundColor = window.bgColorsMap[filename];
-          const parent = img.closest('.project-card') || img.closest('.pfc-right') || img.closest('.blog-card-media');
+          const parent = img.closest('.pflip-front') || img.closest('.project-card') || img.closest('.pfc-right') || img.closest('.blog-card-media');
           if (parent) parent.style.backgroundColor = window.bgColorsMap[filename];
         }
       } catch(e){}
@@ -509,12 +509,12 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0.62rem 0.9rem;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(7, 8, 12, 0.84);
+      padding: 0.62rem 1.35rem;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(9, 10, 16, 0.84);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border-radius: 2px;
+      border-radius: 999px;
       box-shadow: 0 12px 36px rgba(0, 0, 0, 0.52);
       transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, border-color 0.25s ease;
       will-change: transform, opacity;
@@ -5969,12 +5969,30 @@
        admin page, and contact behavior remain untouched.
        ═══════════════════════════════════════════════════════════════ */
 
-    .hero-mobile-hide-line,
-    .hero-live-line,
-    #hero-live-line-mobile {
+    .hero-mobile-hide-line {
       font-family: 'Space Grotesk', 'Noto Sans Arabic', 'Noto Sans Devanagari', sans-serif !important;
       font-weight: 500 !important;
       letter-spacing: 0.12em;
+    }
+
+    .hero-live-line,
+    #hero-live-line-mobile {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Arabic', 'Noto Sans Devanagari', sans-serif !important;
+      font-weight: 500 !important;
+      font-size: clamp(0.95rem, 1.35vw, 1.12rem) !important;
+      letter-spacing: 0.01em !important;
+      text-transform: none !important;
+      text-align: left !important;
+      line-height: 1.65 !important;
+      color: rgba(236, 233, 254, 0.92) !important;
+    }
+
+    .hero-live-line.is-rtl,
+    #hero-live-line-mobile.is-rtl {
+      font-family: 'Noto Sans Arabic', 'Plus Jakarta Sans', sans-serif !important;
+      letter-spacing: 0 !important;
+      text-align: left !important;
+      font-weight: 500 !important;
     }
 
     .skills-typewriter {
@@ -7001,61 +7019,127 @@
       transform: translateX(4px) !important;
     }
   </style>
-  <script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
-<style id='playground-no-grey'>#playground,#playground.section-bg,#playground .section-inner{background:transparent!important;background-image:none!important}</style><style id='final-playground-visibility'>#playground .ninja::before{content:'';position:absolute;inset:-9px;border-radius:50%;border:1px solid rgba(96,165,250,.9);background:radial-gradient(circle,rgba(59,130,246,.28),rgba(37,99,235,.08) 48%,transparent 74%);box-shadow:0 0 18px rgba(59,130,246,.72),inset 0 0 12px rgba(147,197,253,.24);z-index:0;animation:blueNinjaPulse 1.35s ease-in-out infinite}#playground .ninja--red::before{border-color:rgba(248,113,113,.9);background:radial-gradient(circle,rgba(248,113,113,.24),rgba(220,38,38,.08) 48%,transparent 74%);box-shadow:0 0 18px rgba(248,113,113,.78),inset 0 0 12px rgba(254,202,202,.2);z-index:0}#playground .ninja img{position:relative;z-index:1}@keyframes blueNinjaPulse{0%,100%{transform:scale(.96);opacity:.82}50%{transform:scale(1.06);opacity:1}}</style>
+  <script defer src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+<style id='playground-no-grey'>#playground,#playground.section-bg{background:radial-gradient(ellipse 68% 52% at 50% 38%,rgba(167,139,250,.095),rgba(139,92,246,.03) 48%,transparent 74%)!important}#playground .section-inner{background:transparent!important;background-image:none!important}</style><style id='final-playground-visibility'>#playground .ninja::before{content:'';position:absolute;inset:-9px;border-radius:50%;border:1px solid rgba(96,165,250,.9);background:radial-gradient(circle,rgba(59,130,246,.28),rgba(37,99,235,.08) 48%,transparent 74%);box-shadow:0 0 18px rgba(59,130,246,.72),inset 0 0 12px rgba(147,197,253,.24);z-index:0;animation:blueNinjaPulse 1.35s ease-in-out infinite}#playground .ninja--red::before{border-color:rgba(248,113,113,.9);background:radial-gradient(circle,rgba(248,113,113,.24),rgba(220,38,38,.08) 48%,transparent 74%);box-shadow:0 0 18px rgba(248,113,113,.78),inset 0 0 12px rgba(254,202,202,.2);z-index:0}#playground .ninja img{position:relative;z-index:1}@keyframes blueNinjaPulse{0%,100%{transform:scale(.96);opacity:.82}50%{transform:scale(1.06);opacity:1}}</style>
 
 <style id="projects-blogs-final">
-/* ===== PROJECTS: sharp architectural corners, same sizes & marquee, senior hover UI ===== */
-.projects-featured-card{border-radius:0!important;border:1px solid rgba(255,255,255,.12)!important;background:rgba(8,9,13,.86)!important;box-shadow:none!important}
-.projects-featured-card::before{background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent)!important}
+/* ===== PROJECTS: curved featured card + sharp 3D flipping project cards ===== */
+.projects-featured-card{border-radius:24px!important;overflow:hidden!important;border:1px solid rgba(196,181,253,.2)!important;background:linear-gradient(145deg,rgba(22,17,38,.86) 0%,rgba(9,10,16,.92) 100%)!important;box-shadow:0 22px 54px rgba(0,0,0,.46)!important}
+.projects-featured-card::before{background:linear-gradient(90deg,transparent,rgba(196,181,253,.42),transparent)!important}
 .projects-featured-card::after{display:none!important}
-.pfc-heading{font-family:'Inter','Plus Jakarta Sans',sans-serif!important;font-weight:600!important;letter-spacing:-.03em!important;text-shadow:none!important}
-.pfc-body{font-family:'Inter',sans-serif!important;color:rgba(255,255,255,.62)!important}
-.pfc-pill{border-radius:0!important;border:1px solid rgba(255,255,255,.14)!important;background:rgba(255,255,255,.03)!important;color:rgba(255,255,255,.78)!important;font-size:.63rem!important;padding:.3rem .72rem!important}
-.pfc-pill:hover{border-color:rgba(255,255,255,.42)!important;background:rgba(255,255,255,.08)!important;color:#fff!important}
+.pfc-right,.pfc-right img{border-radius:16px!important;overflow:hidden}
+.pfc-heading{font-family:'Sora','Plus Jakarta Sans',sans-serif!important;font-weight:600!important;letter-spacing:-.03em!important;text-shadow:none!important}
+.pfc-body{font-family:'Inter',sans-serif!important;color:rgba(255,255,255,.68)!important}
+.pfc-pills{display:flex;flex-wrap:wrap;gap:.48rem!important}
+.pfc-pill{border-radius:999px!important;font-family:'Plus Jakarta Sans',sans-serif!important;font-weight:600!important;letter-spacing:.03em!important;font-size:.66rem!important;padding:.34rem .84rem!important;border:1px solid rgba(255,255,255,.18)!important;transition:transform .2s ease,filter .2s ease!important}
+.pfc-pill:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.pfc-pill--vibed{background:rgba(251,146,60,.16)!important;border-color:rgba(251,146,60,.45)!important;color:#fdba74!important}
+.pfc-pill--exp{background:rgba(167,139,250,.18)!important;border-color:rgba(167,139,250,.48)!important;color:#ddd6fe!important}
+.pfc-pill--new{background:rgba(56,189,248,.16)!important;border-color:rgba(56,189,248,.45)!important;color:#7dd3fc!important}
+.pfc-pill--craft{background:rgba(52,211,153,.16)!important;border-color:rgba(52,211,153,.44)!important;color:#6ee7b7!important}
+.pfc-pill--live{background:rgba(244,114,182,.16)!important;border-color:rgba(244,114,182,.45)!important;color:#f9a8d4!important}
+.pfc-pill--play{background:rgba(250,204,21,.15)!important;border-color:rgba(250,204,21,.42)!important;color:#fde047!important}
 
-.project-card,.project-img-wrapper,.project-img{border-radius:0!important}
-.project-card{border:1px solid rgba(255,255,255,.12)!important;background:#07080c!important;box-shadow:0 12px 32px rgba(0,0,0,.45)!important;transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .25s ease,box-shadow .28s ease!important}
-.project-card:hover{border-color:rgba(255,255,255,.42)!important;transform:translateY(-4px)!important;box-shadow:0 22px 48px rgba(0,0,0,.72)!important}
+/* Sharp 3D Flip Project Cards (marquee-safe dual-face 3D rotation) */
+.project-card,.project-img-wrapper,.project-img,.pflip-front,.pflip-back{border-radius:0!important}
+.project-card{isolation:auto!important;border:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important;perspective:1200px!important;-webkit-perspective:1200px!important;transition:transform .28s cubic-bezier(.22,1,.36,1)!important}
+.project-card:hover{border-color:transparent!important;transform:translateY(-4px)!important;box-shadow:none!important;z-index:200!important}
 .project-card--wide{width:420px;height:236px}
 .project-card--large{width:370px;height:208px}
 .project-card--medium{width:350px;height:197px}
 .project-card--soon{cursor:default}
-.project-card--soon:hover{transform:translateY(-2px)!important;border-color:rgba(255,255,255,.2)!important}
+.project-card--soon:hover{transform:translateY(-2px)!important}
 
-.project-kind{position:absolute;top:.6rem;left:.6rem;z-index:6;font-family:'JetBrains Mono',monospace;font-size:.55rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding:.28rem .56rem;border-radius:0;color:rgba(255,255,255,.88);background:rgba(7,8,12,.84);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);transition:opacity .2s ease}
+.pflip-inner{position:relative;width:100%;height:100%}
+.projects-grid,.projects-grid-2{contain:layout style}
+
+.pflip-front,.pflip-back{
+  position:absolute;inset:0;overflow:hidden;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  transition:transform .6s cubic-bezier(.22,1,.36,1),opacity .22s ease .14s;
+}
+.pflip-front{
+  transform:rotateY(0deg);opacity:1;z-index:2;
+  border:1px solid rgba(255,255,255,.14);background:#07080c;
+  box-shadow:0 12px 32px rgba(0,0,0,.45);
+}
+.project-card:not(.project-card--soon):hover .pflip-front,
+.project-card:not(.project-card--soon):focus-visible .pflip-front,
+.project-card.is-flipped .pflip-front{
+  transform:rotateY(180deg);opacity:0;z-index:1;pointer-events:none;
+}
+.project-card:hover .project-img{transform:none!important;filter:saturate(1.04) brightness(.96)!important}
+
+.project-kind{position:absolute;top:.6rem;left:.6rem;z-index:6;font-family:'JetBrains Mono',monospace;font-size:.55rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding:.28rem .56rem;border-radius:0;color:rgba(255,255,255,.9);background:rgba(7,8,12,.92);border:1px solid rgba(255,255,255,.22)}
 .project-kind--experience{color:#07080c;background:#f4f4f6;border-color:#f4f4f6}
-.project-card:hover .project-kind{opacity:0}
 
-/* Redesigned sharp, fast, architectural hover panel */
-.pcx{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:space-between;padding:.85rem 1rem .78rem;box-sizing:border-box;text-align:left;overflow:hidden;border-radius:0;
-  background:rgba(7,8,12,.95);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  opacity:0;visibility:hidden;pointer-events:none;
-  transform:translateY(6px);
-  transition:opacity .22s ease,transform .26s cubic-bezier(.22,1,.36,1),visibility 0s linear .22s}
-.project-card:hover .pcx,.project-card:focus-visible .pcx{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);transition:opacity .22s ease,transform .26s cubic-bezier(.22,1,.36,1),visibility 0s linear 0s}
-.pcx-bar{position:absolute;top:0;left:0;right:0;height:1px;background:rgba(255,255,255,.78);transform:scaleX(0);transform-origin:left;transition:transform .32s cubic-bezier(.22,1,.36,1)}
-.project-card:hover .pcx-bar{transform:scaleX(1)}
+.pflip-back{
+  transform:rotateY(-180deg);opacity:0;z-index:1;pointer-events:none;
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:1.05rem 1.2rem .95rem;box-sizing:border-box;text-align:left;
+  border:1px solid var(--flip-border,rgba(196,181,253,.42));
+  background:linear-gradient(148deg,var(--flip-bg-a,#1a122e) 0%,var(--flip-bg-b,#0c0916) 100%);
+  box-shadow:0 22px 46px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,255,255,.12);
+}
+.project-card:not(.project-card--soon):hover .pflip-back,
+.project-card:not(.project-card--soon):focus-visible .pflip-back,
+.project-card.is-flipped .pflip-back{
+  transform:rotateY(0deg);opacity:1;z-index:3;pointer-events:auto;
+}
+.pflip-tone-0{--flip-bg-a:#1e1435;--flip-bg-b:#0d0919;--flip-border:rgba(196,181,253,.48);--flip-accent:#ddd6fe;--flip-text:#f5f3ff}
+.pflip-tone-1{--flip-bg-a:#0c2630;--flip-bg-b:#061319;--flip-border:rgba(103,232,249,.45);--flip-accent:#a5f3fc;--flip-text:#ecfeff}
+.pflip-tone-2{--flip-bg-a:#0d281f;--flip-bg-b:#071510;--flip-border:rgba(110,231,183,.45);--flip-accent:#a7f3d0;--flip-text:#ecfdf5}
+.pflip-tone-3{--flip-bg-a:#2b1b0e;--flip-bg-b:#150d07;--flip-border:rgba(252,211,77,.45);--flip-accent:#fde68a;--flip-text:#fffbeb}
+.pflip-tone-4{--flip-bg-a:#2c111e;--flip-bg-b:#15080f;--flip-border:rgba(253,164,175,.45);--flip-accent:#fecdd3;--flip-text:#fff1f2}
+.pflip-tone-5{--flip-bg-a:#121e3b;--flip-bg-b:#080e1e;--flip-border:rgba(147,197,253,.45);--flip-accent:#bfdbfe;--flip-text:#eff6ff}
 
-.pcx-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding-bottom:.45rem;border-bottom:1px solid rgba(255,255,255,.09)}
-.pcx-title{font-family:'Inter','Plus Jakarta Sans',sans-serif;font-size:.9rem;font-weight:600;color:#fff;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pcx-kind{font-family:'JetBrains Mono',monospace;font-size:.5rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;padding:.14rem .42rem;border:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.65);white-space:nowrap}
-.pcx-kind--experience{color:#fff;border-color:rgba(255,255,255,.42);background:rgba(255,255,255,.08)}
+.pflip-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.pflip-title{font-family:'Sora','Plus Jakarta Sans',sans-serif;font-size:.96rem;font-weight:600;color:#ffffff;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pflip-kicker{font-family:'JetBrains Mono',monospace;font-size:.5rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--flip-accent,#ddd6fe);white-space:nowrap;opacity:.92}
+.pflip-note{
+  margin:0;
+  font-family:'Cormorant Garamond','Newsreader',Georgia,serif;
+  font-style:italic;font-weight:500;
+  font-size:1.12rem;line-height:1.36;letter-spacing:.005em;
+  color:var(--flip-text,#f5f3ff);
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+}
+.pflip-foot{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding-top:.55rem;border-top:1px solid rgba(255,255,255,.1)}
+.pflip-tag{font-family:'Plus Jakarta Sans',sans-serif;font-size:.66rem;font-weight:500;color:rgba(255,255,255,.68);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pflip-cta{font-family:'Sora','Plus Jakarta Sans',sans-serif;font-size:.66rem;font-weight:600;letter-spacing:.04em;color:var(--flip-accent,#ddd6fe);white-space:nowrap}
 
-.pcx-body{display:flex;flex-direction:column;gap:.44rem;flex:1;justify-content:center;min-height:0;padding:.35rem 0}
-.pcx-sec{padding-left:.58rem;border-left:1px solid rgba(255,255,255,.22)}
-.pcx-sec--learn{border-left-color:rgba(255,255,255,.1)}
-.pcx-lab{display:block;font-family:'JetBrains Mono',monospace;font-size:.49rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.46);margin-bottom:.14rem}
-.pcx-p{margin:0;font-family:'Inter',sans-serif;font-size:.7rem;line-height:1.42;color:rgba(255,255,255,.9);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.pcx-sec--learn .pcx-p{color:rgba(255,255,255,.64);font-size:.67rem}
-
-.pcx-foot{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding-top:.42rem;border-top:1px solid rgba(255,255,255,.08)}
-.pcx-tags{display:flex;gap:.28rem;overflow:hidden}
-.pcx-tags i{font-style:normal;font-family:'JetBrains Mono',monospace;font-size:.5rem;letter-spacing:.04em;color:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);padding:.12rem .38rem;border-radius:0;white-space:nowrap}
-.pcx-cta{font-family:'JetBrains Mono',monospace;font-size:.6rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#fff;white-space:nowrap;display:inline-flex;align-items:center;gap:.3rem}
-.pcx-cta b{display:inline-block;font-weight:500;transition:transform .2s ease}
-.project-card:hover .pcx-cta b{transform:translate(2px,-2px)}
+/* ===== YOUR MOVE (#chatbot2): subtle light-purple hero shade ===== */
+#chatbot2{
+  background:radial-gradient(ellipse 68% 62% at 28% 52%,rgba(167,139,250,.14),rgba(139,92,246,.05) 48%,transparent 75%)!important;
+}
+#chatbot2 .chat2-box{
+  display:flex;align-items:center;gap:.6rem;
+  border:1px solid rgba(196,181,253,.32);
+  border-radius:14px;
+  padding:.52rem .52rem .52rem 1.2rem;
+  background:linear-gradient(135deg,rgba(167,139,250,.12),rgba(139,92,246,.05));
+  box-shadow:0 12px 34px rgba(109,40,217,.16),inset 0 1px 0 rgba(221,214,254,.14);
+  max-width:420px;margin-top:2rem;
+  transition:border-color .25s ease,box-shadow .25s ease;
+}
+#chatbot2 .chat2-box:focus-within{
+  border-color:rgba(221,214,254,.62);
+  box-shadow:0 14px 40px rgba(139,92,246,.28),0 0 0 3px rgba(167,139,250,.14);
+}
+#chatbot2 #chat2-send{
+  width:38px;height:38px;border-radius:10px;
+  background:#c4b5fd;color:#120b24;border:none;cursor:pointer;
+  font-size:1rem;font-weight:700;display:flex;align-items:center;justify-content:center;
+  transition:background .2s ease,transform .18s ease;
+}
+#chatbot2 #chat2-send:hover{background:#ddd6fe;transform:scale(1.05)}
+#chatbot2 #chat2-answer-display{
+  padding:1.05rem 1.25rem;
+  border-radius:14px;
+  border:1px solid rgba(196,181,253,.24);
+  background:rgba(139,92,246,.08);
+  color:rgba(245,243,255,.92)!important;
+}
 
 /* ===== BLOGS: sharp architectural editorial cards & reader ===== */
 #blogs .section-title span{color:rgba(255,255,255,.5)!important}
@@ -7099,16 +7183,16 @@
 #playground .playground-sub{font-family:'Inter',sans-serif!important;color:rgba(255,255,255,.62)!important}
 #playground .game-card,#playground .hire-card{
   border-radius:0!important;
-  border:1px solid rgba(255,255,255,.14)!important;
-  background:rgba(8,9,13,.88)!important;
+  border:1px solid rgba(196,181,253,.18)!important;
+  background:linear-gradient(155deg,rgba(18,14,32,.86),rgba(8,9,14,.92))!important;
   backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important;
-  box-shadow:none!important;
+  box-shadow:0 16px 40px rgba(0,0,0,.35)!important;
   transition:border-color .25s ease,transform .25s ease!important
 }
 #playground .game-card:hover,#playground .hire-card:hover{
   transform:translateY(-2px)!important;
-  border-color:rgba(255,255,255,.32)!important;
-  box-shadow:none!important
+  border-color:rgba(196,181,253,.36)!important;
+  box-shadow:0 18px 44px rgba(109,40,217,.12)!important
 }
 #playground .game-label{font-family:'JetBrains Mono',monospace!important;color:rgba(255,255,255,.46)!important;letter-spacing:.22em!important}
 #playground .game-sublabel,#playground .hire-question{font-family:'Inter','Plus Jakarta Sans',sans-serif!important;font-weight:600!important;letter-spacing:-.025em!important;color:#fff!important}
@@ -7121,8 +7205,8 @@
 #playground .game-stats-row{border-radius:0!important;border:1px solid rgba(255,255,255,.1)!important;background:rgba(255,255,255,.015)!important}
 #playground .game-stat-label{color:rgba(255,255,255,.48)!important}
 #playground .game-stat-value{font-family:'JetBrains Mono',monospace!important;font-variant-numeric:tabular-nums!important;font-weight:600!important}
-#playground .game-arena{border-radius:0!important;border:1px solid rgba(255,255,255,.1)!important;background:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px),rgba(5,6,9,.9)!important;background-size:28px 28px,28px 28px,100% 100%!important;box-shadow:none!important}
-#playground .game-arena::after{border-radius:0!important;box-shadow:inset 0 0 48px rgba(0,0,0,.6)!important}
+#playground .game-arena{border-radius:0!important;border:1px solid rgba(196,181,253,.16)!important;background:radial-gradient(circle at 50% 45%,rgba(167,139,250,.11),rgba(8,8,15,.94) 72%)!important;background-image:radial-gradient(circle at 50% 45%,rgba(167,139,250,.11),rgba(8,8,15,.94) 72%)!important;background-size:100% 100%!important;box-shadow:none!important}
+#playground .game-arena::after{border-radius:0!important;box-shadow:inset 0 0 42px rgba(0,0,0,.45)!important}
 #playground .game-timebar{background:#fff!important}
 #playground .game-intro-line{color:rgba(255,255,255,.68)!important;font-size:.68rem!important}
 #playground .game-intro-note{color:rgba(255,255,255,.42)!important}
@@ -7155,7 +7239,7 @@
   color:rgba(255,255,255,.72)!important;
   box-shadow:none!important
 }
-#playground .hire-btn-zone{border-radius:0!important;border:1px solid rgba(255,255,255,.1)!important;background:rgba(5,6,9,.75)!important}
+#playground .hire-btn-zone{border-radius:0!important;border:1px solid rgba(196,181,253,.14)!important;background:radial-gradient(circle at 50% 50%,rgba(167,139,250,.08),rgba(7,7,14,.84) 75%)!important;background-image:radial-gradient(circle at 50% 50%,rgba(167,139,250,.08),rgba(7,7,14,.84) 75%)!important;background-size:100% 100%!important}
 #playground .hire-zone-note{color:rgba(255,255,255,.44)!important}
 #playground .game-joke-bar{border-radius:0!important;border:1px solid rgba(255,255,255,.1)!important;background:rgba(255,255,255,.02)!important}
 #playground .game-joke-prefix{color:rgba(255,255,255,.48)!important}
@@ -7275,8 +7359,8 @@
         #skills .learn-wrap { max-width: 1040px; }
         #skills .learn-story { margin: 2rem auto 0; display: flex; flex-direction: column; gap: 2.6rem; }
         #skills .learn-eyebrow {
-          font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; letter-spacing: 0.24em;
-          text-transform: uppercase; color: rgba(255,255,255,0.44); margin: 0;
+          font-family: 'Sora', 'Plus Jakarta Sans', sans-serif; font-size: 0.92rem; font-weight: 600;
+          letter-spacing: -0.01em; text-transform: none; color: rgba(226, 222, 255, 0.84); margin: 0;
         }
         #skills .learn-lead {
           font-family: 'Inter', sans-serif; font-weight: 300;
@@ -7289,11 +7373,13 @@
         #skills .learn-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 2.8rem); }
         #skills .learn-col { border-top: 1px solid rgba(255,255,255,0.14); padding-top: 1.15rem; }
         #skills .learn-tag {
-          display: flex; align-items: center; gap: 0.55rem; font-family: 'JetBrains Mono', monospace;
-          font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase;
-          color: rgba(255,255,255,0.46); margin-bottom: 0.9rem;
+          display: flex; align-items: center; gap: 0.55rem; font-family: 'Sora', 'Plus Jakarta Sans', sans-serif;
+          font-size: 0.88rem; font-weight: 600; letter-spacing: -0.01em; text-transform: none;
+          color: rgba(255,255,255,0.88); margin-bottom: 0.9rem;
         }
-        #skills .learn-tag b { color: rgba(255,255,255,0.28); font-weight: 500; }
+        #skills .learn-tag b {
+          font-family: 'Sora', sans-serif; color: rgba(196, 181, 253, 0.72); font-weight: 600;
+        }
         #skills .learn-text { font-family: 'Inter', sans-serif; font-weight: 300; font-size: 0.94rem; line-height: 1.82; letter-spacing: -0.006em; margin: 0; }
 
         /* animated words */
@@ -7396,13 +7482,12 @@
               From deterministic AI tools to production web platforms, built across the full stack from schema to deployment.
             </p>
             <div class="pfc-pills">
-              <span class="pfc-pill">Next.js</span>
-              <span class="pfc-pill">NestJS</span>
-              <span class="pfc-pill">TypeScript</span>
-              <span class="pfc-pill">Supabase</span>
-              <span class="pfc-pill">Postgres</span>
-              <span class="pfc-pill">AI Agents</span>
-              <span class="pfc-pill">MCP</span>
+              <span class="pfc-pill pfc-pill--vibed">Vibed</span>
+              <span class="pfc-pill pfc-pill--exp">Experiences</span>
+              <span class="pfc-pill pfc-pill--new">New Things</span>
+              <span class="pfc-pill pfc-pill--craft">Crafted UI</span>
+              <span class="pfc-pill pfc-pill--live">Real Products</span>
+              <span class="pfc-pill pfc-pill--play">Experiments</span>
             </div>
           </div>
           <div class="pfc-right">
@@ -7469,12 +7554,10 @@
               I'm also human and I make mistakes. If you spot something, have a suggestion, or want to share anything
               about my projects just tell the bot. It summarizes your message and sends it directly to me. I'll get
               back to you as soon as I can.</p>
-            <div
-              style="display:flex; align-items:center; gap:0.6rem; border:1px solid rgba(255,255,255,0.15); padding:0.5rem 0.5rem 0.5rem 1.2rem; background:rgba(255,255,255,0.04); max-width:400px; margin-top:2rem;">
+            <div class="chat2-box">
               <input type="text" class="chatbot-input" id="chat2-input" placeholder="Write your message..."
-                style="flex:1; background:transparent; border:none; outline:none; font-family:var(--font-body); font-size:0.9rem; color:#ffffff; caret-color:#ffffff;" />
-              <button class="chatbot-send" id="chat2-send"
-                style="width:36px; height:36px; border-radius:0; background:#ffffff; color:#000; border:none; cursor:pointer; font-size:1rem; display:flex; align-items:center; justify-content:center;">↑</button>
+                style="flex:1; background:transparent; border:none; outline:none; font-family:var(--font-body); font-size:0.9rem; color:#ffffff; caret-color:#c4b5fd;" />
+              <button class="chatbot-send" id="chat2-send">↑</button>
             </div>
             <div id="chat2-messages" style="display:none;"></div>
           </div>
@@ -7646,7 +7729,7 @@
             <li><a href="https://linkedin.com/in/sufyanahmedshaikh" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
             <li><a href="mailto:contact@sufyanahmed.com">contact@sufyanahmed.com</a></li>
           </ul>
-          <p class="footer-copy">© 2026 Sufyan Ahmed • Built with design systems + engineering craft.</p>
+          <p class="footer-copy">© 2026 Sufyan Ahmed</p>
         </footer>
       </div>
     </section>
@@ -7916,19 +7999,22 @@
       ].filter(Boolean);
       if (!targets.length) return;
       const lines = [
-        'Sufyan Shaikh, student of SMIU, Software Engineering program.',
-        'سفيان شيخ، طالب في الجامعة، تخصص هندسة البرمجيات.',
-        'سفیان شیخ، ایس ایم آئی یو کے طالب علم، سافٹ ویئر انجینئرنگ کے پروگرام میں۔',
-        'सुफ़यान शेख, SMIU के छात्र, सॉफ्टवेयर इंजीनियरिंग प्रोग्राम में।',
-        'سفيان شيخ، ايس ايم آئي يو جو شاگرد، سافٽ ويئر انجنيئرنگ جي پروگرام ۾۔',
+        { text: 'Sufyan Shaikh studying Software Engineering at SMIU', rtl: false },
+        { text: 'سفيان شيخ يدرس هندسة البرمجيات في جامعة SMIU', rtl: true },
+        { text: 'سفیان شیخ ایس ایم آئی یو میں سافٹ ویئر انجینئرنگ کے طالب علم', rtl: true },
+        { text: 'सुफ़यान शेख SMIU में सॉफ्टवेयर इंजीनियरिंग के छात्र', rtl: false },
+        { text: 'سفيان شيخ ايس ايم آئي يو ۾ سافٽ ويئر انجنيئرنگ جو شاگرد', rtl: true },
       ];
       let lineIndex = 0;
 
       function showNextLine() {
+        const entry = lines[lineIndex];
         targets.forEach((target) => {
           target.classList.remove('fade-out');
           target.classList.add('fade-in-text');
-          target.textContent = lines[lineIndex];
+          target.classList.toggle('is-rtl', entry.rtl);
+          target.setAttribute('dir', entry.rtl ? 'rtl' : 'ltr');
+          target.textContent = entry.text;
         });
 
         setTimeout(() => {
@@ -8487,39 +8573,39 @@
 
       function buildCard(p, idx) {
         const sizeClass = sizeClasses[idx % sizeClasses.length];
+        const toneClass = `pflip-tone-${idx % 6}`;
         const kind = String(p.vibe || '').trim().toLowerCase();
-        const kindLabel = kind === 'experience' ? 'Experience' : (kind === 'custom' ? 'Custom' : '');
-        const aboutText = (p.about || '').trim();
-        const learningText = (p.learning || p.learnings || '').trim();
+        const kindLabel = kind === 'experience' ? 'Experience' : (kind === 'custom' ? 'Custom' : 'Project');
+        const rawAbout = (p.about || p.description || '').trim();
+        const shortNote = rawAbout.length > 105 ? rawAbout.slice(0, 102).replace(/\s+\S*$/, '') + '...' : rawAbout;
         const link = p.project_link || '#';
         const isComingSoon = !p.project_link || p.project_link === '#';
         const isGithub = /github\.com/i.test(link);
-        const hasDetails = !isComingSoon && Boolean(aboutText || learningText);
-        const cta = isGithub ? 'GitHub' : 'Live Site';
-        const tags = (p.tags || []).filter(t => !/^(experience|custom)$/i.test(t)).slice(0, 2);
+        const cta = isGithub ? 'View GitHub' : 'Open Live';
+        const primaryTag = (p.tags || []).filter(t => !/^(experience|custom)$/i.test(t)).slice(0, 2).join(' · ');
 
         return `
         <a class="project-card ${sizeClass}${isComingSoon ? ' project-card--soon' : ''}" href="${esc(link)}" ${isComingSoon ? 'onclick="event.preventDefault()"' : 'target="_blank" rel="noopener noreferrer"'} aria-label="${esc(p.title)}">
-          <div class="project-img-wrapper">
-            ${p.image_url ? `<img class="project-img" loading="lazy" decoding="async" src="${esc(p.image_url)}" alt="${esc(p.title)}" onerror="this.style.display='none'">` : `<div class="project-img-placeholder"></div>`}
-            ${kindLabel ? `<span class="project-kind project-kind--${kind}">${kindLabel}</span>` : ''}
+          <div class="pflip-inner">
+            <div class="pflip-front">
+              <div class="project-img-wrapper">
+                ${p.image_url ? `<img class="project-img" loading="lazy" decoding="async" src="${esc(p.image_url)}" alt="${esc(p.title)}" onload="if(window.applyImageBg) window.applyImageBg(this);" onerror="this.style.display='none'">` : `<div class="project-img-placeholder"></div>`}
+                ${kindLabel && !isComingSoon ? `<span class="project-kind project-kind--${kind}">${kindLabel}</span>` : ''}
+              </div>
+            </div>
+            ${!isComingSoon ? `
+            <div class="pflip-back ${toneClass}">
+              <div class="pflip-top">
+                <span class="pflip-title">${esc(p.title)}</span>
+                <span class="pflip-kicker">${kindLabel}</span>
+              </div>
+              <p class="pflip-note">${esc(shortNote || 'Crafted interactive build.')}</p>
+              <div class="pflip-foot">
+                <span class="pflip-tag">${esc(primaryTag || 'Web Build')}</span>
+                <span class="pflip-cta">${cta}</span>
+              </div>
+            </div>` : ''}
           </div>
-          ${hasDetails ? `
-          <div class="pcx">
-            <span class="pcx-bar"></span>
-            <div class="pcx-head">
-              <span class="pcx-title">${esc(p.title)}</span>
-              <span class="pcx-kind pcx-kind--${kind}">${kindLabel}</span>
-            </div>
-            <div class="pcx-body">
-              ${aboutText ? `<div class="pcx-sec"><span class="pcx-lab">Overview</span><p class="pcx-p">${esc(aboutText)}</p></div>` : ''}
-              ${learningText ? `<div class="pcx-sec pcx-sec--learn"><span class="pcx-lab">Takeaway</span><p class="pcx-p">${esc(learningText)}</p></div>` : ''}
-            </div>
-            <div class="pcx-foot">
-              <span class="pcx-tags">${tags.map(t => `<i>${esc(t)}</i>`).join('')}</span>
-              <span class="pcx-cta">${cta} <b>&#8599;</b></span>
-            </div>
-          </div>` : ''}
         </a>`;
       }
 
